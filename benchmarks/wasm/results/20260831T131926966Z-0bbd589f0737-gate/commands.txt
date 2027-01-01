@@ -1,0 +1,20 @@
+Candidate source revision: 0bbd589f0737f5f26c38f1fb432c31ba2669a4c8
+Baseline source revision: 64d98a8d1ba120a6b65f86e4d14a5e88a8651d8b
+Branch: codex/wasm-hot-loop-benchmark
+Host: AMD Ryzen 7 5800X, Linux x86_64, Node v22.23.1
+Affinity: logical CPUs 0-7
+Browser order: Chromium 151.0.7922.34, then Firefox 153.0
+Preview: http://127.0.0.2:3000, strict port, headless fresh profiles
+Gate: all three cases must reach at least 25% median end-to-end throughput gain in every available browser
+
+npm run build:wasm
+npm run test:lidar-scanner
+npm run test:lidar-rollout-parity
+npm run test:training-runtime
+npm run benchmark:wasm:browser -- --output benchmarks/wasm/results --scope smoke
+npm run benchmark:wasm:browser -- --output benchmarks/wasm/results --scope gate --phase-trace
+PLAYWRIGHT_BROWSERS_PATH=/tmp/train-a-robot-missing-browsers node scripts/run-wasm-browser-benchmark.mjs --output /tmp/train-a-robot-browser-failure-probe --scope smoke --browser chromium
+
+Gate runs use five paired, alternating JS/WASM repetitions per case, 4,096 measured samples,
+512 warmup samples, real rollout workers, serial browsers, and strict active-backend checks.
+The intentional missing-browser probe exits 1 and records ENOENT without mutating product state.

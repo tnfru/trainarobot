@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "exactMain": {
+    "productRevision": "7072529d47563745e52e934b00a3c25189dde837",
+    "harnessRevision": "b80ef41ced2e806c9a147fb8f5645e451fab7fa1",
+    "summary": "main-7072529/summary.json",
+    "protocolSufficient": true
+  },
+  "feature": {
+    "productRevision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+    "harnessRevision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+    "summary": "feature-83e36f1/summary.json",
+    "protocolSufficient": true
+  },
+  "executionEnvironment": {
+    "node": "v22.23.1",
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "7.1.10-200.fc44.x86_64",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "logicalCpuCount": 16,
+    "memoryBytes": 33546964992,
+    "packageLockSha256": "b1c04dd48ebd79f6db36e949f0b75e8a03d8ca26f473bf3e0fb86e5e009a7ab7"
+  },
+  "sourceFullRunIntegrity": {
+    "retained": false,
+    "reason": "Validated before review-focused pruning; regenerate with the committed protocol for raw episodes and model checkpoints",
+    "algorithm": "SHA-256 of UTF-8 lines sorted by relative POSIX path; each line is lowercase file SHA-256, two spaces, relative path, and LF",
+    "main": {
+      "files": 176,
+      "bytes": 6545385,
+      "inventorySha256": "d82efd9de0700b0f6167606b95184125cb8492acff014d5c0801e66a43ebe0cf"
+    },
+    "feature": {
+      "files": 697,
+      "bytes": 29554766,
+      "inventorySha256": "ee1dbe46aecc314fa95333684e07822fceb6620b9d187bb45702dd3570501afd"
+    }
+  },
+  "retainedEvidenceIntegrity": {
+    "algorithm": "SHA-256 of UTF-8 lines sorted by relative POSIX path; each line is lowercase file SHA-256, two spaces, relative path, and LF",
+    "main": {
+      "files": 8,
+      "bytes": 74426,
+      "inventorySha256": "e6b99b70cd1fbaff51cebf16893eb0bae92baf29f711f3422714f12a8558fe56"
+    },
+    "feature": {
+      "files": 26,
+      "bytes": 276446,
+      "inventorySha256": "411b59c245e082be1169fb452f3ba532ca8d769570fdab77bc4d3904e76012b3"
+    }
+  },
+  "currentDefaultsEquivalence": {
+    "runsCompared": 6,
+    "retainedEvaluationSummariesCompared": 126,
+    "prePruningRawValidation": {
+      "behaviorFilesCompared": 132,
+      "behaviorMismatches": 0
+    },
+    "allMetricsEqual": true,
+    "allEvaluationsEqual": true,
+    "allCheckpointComparisonsEqual": true,
+    "allSamplesEqual": true,
+    "allUpdatesEqual": true,
+    "allFinalPolicyFingerprintsEqual": true,
+    "allSelectedPolicyFingerprintsEqual": true,
+    "expectedConfigurationOnlyDifferences": {
+      "learningRateFloorRatio": {
+        "exactMain": null,
+        "feature": 0.1
+      },
+      "ppoMinimumExplorationSigma": {
+        "exactMain": null,
+        "feature": 0
+      }
+    },
+    "runs": [
+      {
+        "level": 2,
+        "seed": 17,
+        "finalPolicyFingerprint": "abc667916d171b50ca168e0da35156b49539443ab2f6f1211cf7e15911492119",
+        "selectedPolicyFingerprint": "cbf50348c35f1d8020b5f19c321646c4af407a3cd63554d98f8df67c47114b86"
+      },
+      {
+        "level": 2,
+        "seed": 29,
+        "finalPolicyFingerprint": "91771e9e63dc7834d6df0f0bb10233b95cb25a6957ed4b91e93b7b65e4d4b3f8",
+        "selectedPolicyFingerprint": "df54c548bef55a52ce75711863426b322fc6f6b8bd0dc37c70493ce9648caa45"
+      },
+      {
+        "level": 2,
+        "seed": 47,
+        "finalPolicyFingerprint": "813de1f7532c60a3e2797e7f2ac942fd69392ae3025602edb1ed8a51e9a91f8e",
+        "selectedPolicyFingerprint": "295234dba04f25bd1057e9eba5bc0e64989a924d679ed0d67aac06d5742d1074"
+      },
+      {
+        "level": 4,
+        "seed": 17,
+        "finalPolicyFingerprint": "b664284544b73a1a777cf3e812d72a5252e62b3e003aa929b44e74c36ce67152",
+        "selectedPolicyFingerprint": "1ab2da05900980a0b56125fb0d241234eda4d2a4bf7e1142453d08d5b550c187"
+      },
+      {
+        "level": 4,
+        "seed": 29,
+        "finalPolicyFingerprint": "17b3d0025b29d6c1ac89882742f6ce21d7371c8f928a64e3a3c416f0a20031a0",
+        "selectedPolicyFingerprint": "2434c0f98d78aab544d5d2286257355daca25fbf7aca7a8bb4aae07bedad0786"
+      },
+      {
+        "level": 4,
+        "seed": 47,
+        "finalPolicyFingerprint": "b6351bb59e3f6fd205c534a2ce13aae1552ccdb3aa0bc52bd4a912d9f83fb4a3",
+        "selectedPolicyFingerprint": "ba6a5ef442520b7b313c73e7e4cee84438cf071d1c3bea5487d284ad1ec37816"
+      }
+    ]
+  },
+  "decisions": {
+    "learningRateFloorCandidateEligibleForDefault": false,
+    "ppoSigmaFloorCandidateEligibleForDefault": false,
+    "combinedCandidateEligibleForDefault": false,
+    "defaultsChanged": false,
+    "checkpointFeatureVerdict": "drop-or-disabled",
+    "sessionBestChartIsCheckpointEvidence": false
+  }
+}

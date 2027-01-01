@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-lidar-parity-evidence",
+  "sourceRevision": "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8",
+  "status": "passed",
+  "tolerances": {
+    "absolute": 0.000002,
+    "relative": 0.000005,
+    "boundary": "Float32 output after f64 geometry calculations"
+  },
+  "directScanner": {
+    "status": "passed",
+    "randomizedCases": 160,
+    "robotProfiles": 5,
+    "rayCounts": [24, 60, 120, 360],
+    "semantics": [
+      "full-circle endpoint exclusion",
+      "partial-field endpoint inclusion",
+      "single partial ray heading",
+      "origin inside obstacle returns zero",
+      "physical range clipping and normalization",
+      "zero rays",
+      "arena boundaries",
+      "empty obstacles",
+      "maximum obstacle capacity"
+    ],
+    "deterministic": true,
+    "wasmBytes": 1065,
+    "maximumObservedMemoryBytes": 262144
+  },
+  "rollout": {
+    "status": "passed",
+    "cases": 160,
+    "stepsPerCase": 64,
+    "terminalTransitions": 260,
+    "comparedValues": 3066984,
+    "maximumAbsoluteError": 2.9802169176917914e-8,
+    "maximumRelativeError": 5.957358417181612e-8,
+    "deterministicRepeatedWasmTrace": true,
+    "exactSemantics": [
+      "geometry",
+      "swept collision flags",
+      "terminal reason precedence",
+      "mover interpolation",
+      "arena boundary contact",
+      "observation length and ordering",
+      "replay-frame ordering"
+    ]
+  },
+  "browserGate": {
+    "status": "passed",
+    "browsers": ["chromium", "firefox"],
+    "realRolloutWorkerCounts": [1, 4, 8],
+    "strictRequestedBackend": true,
+    "fallbacksObserved": 0,
+    "deterministicWithinBackend": true,
+    "crossBackendParity": {
+      "status": "passed",
+      "casesPerBrowser": 160,
+      "stepsPerCase": 64,
+      "terminalTransitionsPerBrowser": 260,
+      "comparedValuesPerBrowser": 3066984,
+      "maximumAbsoluteError": 2.9802169176917914e-8,
+      "maximumRelativeError": 5.957358417181612e-8,
+      "fixedActions": true,
+      "exactTransitionAndGeometrySemantics": true,
+      "deterministicRepeatedWasmTrace": true
+    },
+    "rawArtifacts": [
+      "chromium-comparison.json",
+      "firefox-comparison.json",
+      "browser-correctness-probes.json",
+      "browser-correctness-harness.patch"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+.page { display: flex; flex-direction: column; min-height: 100vh; background: var(--paper); color: var(--ink); }
+
+/* The headline and the two actions stand beside the floor, never on it: the driving robot is always in view (#128). */
+.hero { --stage-rail-width: clamp(380px, 33vw, 640px); flex: 0 0 auto; }
+.copy { position: absolute; z-index: 3; top: 50%; left: var(--rail-gap); transform: translateY(-50%); display: grid; gap: 16px; width: var(--rail-width); padding: clamp(24px, 2.2vw, 40px); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .55); }
+.kicker { margin: 0; color: var(--muted); font: 650 var(--type-compact)/1.35 var(--font-geist-mono), monospace; letter-spacing: .06em; text-transform: uppercase; }
+.copy h1 { margin: 0; font-size: clamp(36px, 3.5vw, 66px); line-height: 1.02; text-wrap: balance; }
+.lead { margin: 0; color: var(--ink); font-size: clamp(17px, 1.2vw, 21px); line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 22px; border: 1px solid var(--ink); font: 700 16px/1.2 var(--font-geist-sans), Arial, sans-serif; text-decoration: none; }
+.primary { background: var(--ink); color: var(--paper); box-shadow: 0 10px 30px -12px var(--canvas-robot); }
+.secondary { background: var(--surface); color: var(--ink); }
+.primary:hover, .secondary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.caption { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font: 600 var(--type-compact)/1.35 var(--font-geist-mono), monospace; letter-spacing: .04em; }
+.openSource { margin: -8px 0 0; color: var(--muted); font-size: var(--type-readable); }
+.openSource a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  /* Phone: the robot first, full width, then the headline and the actions. */
+  .hero { padding-bottom: 24px; }
+  .hero .arena { padding: 0; border-bottom: 1px solid var(--line); }
+  .copy { position: static; transform: none; width: auto; gap: 16px; padding: 18px 14px 0; border: 0; background: transparent; box-shadow: none; }
+  .copy h1 { font-size: clamp(32px, 9vw, 44px); }
+  .actions { flex-direction: column; }
+  .primary, .secondary { width: 100%; }
+}

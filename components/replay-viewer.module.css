@@ -1,0 +1,74 @@
+.stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  container-type: size;
+  /* Header, title, caption and the first button take about 440px: the rest of the first screen is the floor's. */
+  max-height: max(240px, 100vh - 450px);
+}
+
+/* Over the legal page's paragraph margins. */
+.stage + .summary {
+  margin: 14px 0 18px;
+  color: var(--muted);
+  font: 650 var(--type-compact)/1.35 var(--font-geist-mono), monospace;
+  letter-spacing: .02em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.actions button,
+.actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  font: 700 var(--type-compact)/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: .04em;
+}
+
+.actions .primary {
+  border-color: var(--action-positive);
+  background: var(--action-positive);
+  color: var(--action-ink);
+}
+
+.actions button:hover,
+.actions a:hover {
+  background: var(--inverse-surface);
+  color: var(--inverse-ink);
+}
+
+.actions button:disabled {
+  cursor: progress;
+  opacity: .62;
+}
+
+.clip {
+  display: grid;
+  gap: 5px;
+}
+
+.clip button {
+  justify-self: start;
+}
+
+.clip small {
+  color: var(--muted);
+  font: 650 var(--type-compact)/1.35 var(--font-geist-mono), monospace;
+}
+
+.broken {
+  color: var(--ink);
+}

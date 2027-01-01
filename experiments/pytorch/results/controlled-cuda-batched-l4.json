@@ -1,0 +1,62 @@
+{
+  "arena": "standard",
+  "config": {
+    "clip_range": 0.2,
+    "critic_learning_rate_multiplier": 2.3333333333333335,
+    "entropy_coefficient": 0.002,
+    "epochs": 4,
+    "exploration_sigma": 0.7,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "hidden_depth": 2,
+    "hidden_size": 32,
+    "learning_rate": 0.0003,
+    "max_gradient_norm": 0.5,
+    "minibatch_size": 64,
+    "rollout_samples": 4096
+  },
+  "cuda_memory_fraction": 0.2,
+  "device": "cuda:0",
+  "environments": 128,
+  "hardware": {
+    "cpu_count": 16,
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3070",
+    "cuda_total_memory_mib": 7816.9375,
+    "platform": "Linux-7.1.10-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.13.13",
+    "torch": "2.13.0+cu130",
+    "torch_cuda_build": "13.0",
+    "torch_threads": 2
+  },
+  "kind": "throughput",
+  "last_update": {
+    "actor_loss": -0.02479626753120101,
+    "approximate_kl": 0.01731102991834632,
+    "clip_fraction": 0.2471923828125,
+    "entropy": 2.0997653314843774,
+    "value_loss": 4.03743607038632
+  },
+  "level": 4,
+  "memory": {
+    "cuda_allocator": {
+      "allocated_mib": 16.40771484375,
+      "maximum_allocated_mib": 21.22021484375,
+      "maximum_reserved_mib": 26.0,
+      "reserved_mib": 26.0
+    },
+    "maximum_rss_after_mib": 1618.421875,
+    "maximum_rss_before_mib": 974.1640625
+  },
+  "profile": {
+    "elapsed_seconds": 2.1238275770000428,
+    "environment_seconds": 0.31457699499912906,
+    "policy_seconds": 0.1743459630004054,
+    "rollout_steps_per_second": 16755.19602008094,
+    "samples": 8192,
+    "steps_per_second": 3857.1869433823795,
+    "update_seconds": 1.6119600300000911
+  },
+  "samples": 8192,
+  "seed": 991
+}

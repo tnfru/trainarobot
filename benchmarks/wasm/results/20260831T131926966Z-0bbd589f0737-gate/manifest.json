@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-browser-benchmark-run",
+  "status": "complete",
+  "startedAt": "2026-08-31T13:19:26.966Z",
+  "endedAt": "2026-08-31T13:21:38.786Z",
+  "source": {
+    "revision": "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8",
+    "shortRevision": "0bbd589f0737",
+    "branch": "codex/wasm-hot-loop-benchmark",
+    "dirty": false,
+    "statusEntries": []
+  },
+  "command": {
+    "cwd": ".",
+    "argv": [
+      "/usr/bin/node-22",
+      "./scripts/run-wasm-browser-benchmark.mjs",
+      "--output",
+      "benchmarks/wasm/results",
+      "--scope",
+      "gate",
+      "--phase-trace"
+    ],
+    "normalizedOptions": {
+      "scope": "gate",
+      "browsers": [
+        "chromium",
+        "firefox"
+      ],
+      "backends": [
+        "js",
+        "wasm"
+      ],
+      "repetitions": 5,
+      "samples": 4096,
+      "warmupSamples": 512,
+      "structuredCloneIterations": 64,
+      "caseIds": null,
+      "capturePhaseTrace": true,
+      "cpuAffinity": "0-7",
+      "host": "127.0.0.2",
+      "port": 3000,
+      "outputRoot": "benchmarks/wasm/results"
+    }
+  },
+  "host": {
+    "platform": "linux",
+    "release": "7.1.10-200.fc44.x86_64",
+    "architecture": "x64",
+    "node": "v22.23.1",
+    "cpu": {
+      "model": "AMD Ryzen 7 5800X 8-Core Processor",
+      "logicalCount": 16,
+      "speedMHzAtStart": [
+        3963,
+        3660,
+        3660,
+        3660,
+        3660,
+        3659,
+        4573,
+        4574,
+        3653,
+        3659,
+        3658,
+        3659,
+        3659,
+        3658,
+        4575,
+        4575
+      ]
+    },
+    "affinity": {
+      "requested": "0-7",
+      "before": "0-15",
+      "after": "0-7",
+      "commandOutput": "pid 34's current affinity list: 0-15\npid 34's new affinity list: 0-7"
+    },
+    "loadAverageAtStart": [
+      5.63,
+      5.74,
+      5.33
+    ],
+    "memoryBytesAtStart": {
+      "total": 33546964992,
+      "free": 17281777664
+    },
+    "cpuGovernor": "powersave",
+    "cpuBoost": "1",
+    "timezone": "Europe/Berlin"
+  },
+  "tooling": {
+    "node": "v22.23.1",
+    "vite": "8.0.13",
+    "playwright": "1.62.1"
+  },
+  "viteBuild": {
+    "startedFromCleanProcess": true,
+    "buildMs": 143.45200599999998,
+    "bundle": {
+      "totalBytes": 205054,
+      "totalGzipBytes": 61603,
+      "javascriptBytes": 203556,
+      "javascriptGzipBytes": 60749,
+      "assets": [
+        {
+          "path": "assets/index-Ci08eEsW.js",
+          "bytes": 97286,
+          "gzipBytes": 27713
+        },
+        {
+          "path": "assets/lidar-kernel-DBK7M2TF.wasm",
+          "bytes": 1065,
+          "gzipBytes": 586
+        },
+        {
+          "path": "assets/rollout.worker-CsyyMnYE.js",
+          "bytes": 106270,
+          "gzipBytes": 33036
+        },
+        {
+          "path": "index.html",
+          "bytes": 433,
+          "gzipBytes": 268
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "status": "complete",
+      "file": "chromium-comparison.json",
+      "performanceGate": {
+        "requiredThroughputGainPercent": 25,
+        "declaredConditionsMet": true,
+        "evaluable": true,
+        "passed": false,
+        "caseVerdicts": [
+          {
+            "caseId": "compact-turtlebot4-360r-static-1w",
+            "throughputGainPercent": 31.871798851372013,
+            "passed": true
+          },
+          {
+            "caseId": "standard-picar-x-360r-moving-4w",
+            "throughputGainPercent": 19.293550977156503,
+            "passed": false
+          },
+          {
+            "caseId": "large-ugv-rover-360r-moving-8w",
+            "throughputGainPercent": 15.515492078407034,
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "status": "complete",
+      "file": "firefox-comparison.json",
+      "performanceGate": {
+        "requiredThroughputGainPercent": 25,
+        "declaredConditionsMet": true,
+        "evaluable": true,
+        "passed": false,
+        "caseVerdicts": [
+          {
+            "caseId": "compact-turtlebot4-360r-static-1w",
+            "throughputGainPercent": 2.7879755772170167,
+            "passed": false
+          },
+          {
+            "caseId": "standard-picar-x-360r-moving-4w",
+            "throughputGainPercent": 3.8433825224812646,
+            "passed": false
+          },
+          {
+            "caseId": "large-ugv-rover-360r-moving-8w",
+            "throughputGainPercent": 4.097061154986648,
+            "passed": false
+          }
+        ]
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "browser": "chromium",
+      "measurementComplete": true,
+      "performanceGate": {
+        "requiredThroughputGainPercent": 25,
+        "declaredConditionsMet": true,
+        "evaluable": true,
+        "passed": false,
+        "caseVerdicts": [
+          {
+            "caseId": "compact-turtlebot4-360r-static-1w",
+            "throughputGainPercent": 31.871798851372013,
+            "passed": true
+          },
+          {
+            "caseId": "standard-picar-x-360r-moving-4w",
+            "throughputGainPercent": 19.293550977156503,
+            "passed": false
+          },
+          {
+            "caseId": "large-ugv-rover-360r-moving-8w",
+            "throughputGainPercent": 15.515492078407034,
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "measurementComplete": true,
+      "performanceGate": {
+        "requiredThroughputGainPercent": 25,
+        "declaredConditionsMet": true,
+        "evaluable": true,
+        "passed": false,
+        "caseVerdicts": [
+          {
+            "caseId": "compact-turtlebot4-360r-static-1w",
+            "throughputGainPercent": 2.7879755772170167,
+            "passed": false
+          },
+          {
+            "caseId": "standard-picar-x-360r-moving-4w",
+            "throughputGainPercent": 3.8433825224812646,
+            "passed": false
+          },
+          {
+            "caseId": "large-ugv-rover-360r-moving-8w",
+            "throughputGainPercent": 4.097061154986648,
+            "passed": false
+          }
+        ]
+      }
+    }
+  ],
+  "performanceGate": {
+    "requiredThroughputGainPercent": 25,
+    "evaluable": true,
+    "passed": false,
+    "browserVerdicts": [
+      {
+        "browser": "chromium",
+        "measurementComplete": true,
+        "performanceGate": {
+          "requiredThroughputGainPercent": 25,
+          "declaredConditionsMet": true,
+          "evaluable": true,
+          "passed": false,
+          "caseVerdicts": [
+            {
+              "caseId": "compact-turtlebot4-360r-static-1w",
+              "throughputGainPercent": 31.871798851372013,
+              "passed": true
+            },
+            {
+              "caseId": "standard-picar-x-360r-moving-4w",
+              "throughputGainPercent": 19.293550977156503,
+              "passed": false
+            },
+            {
+              "caseId": "large-ugv-rover-360r-moving-8w",
+              "throughputGainPercent": 15.515492078407034,
+              "passed": false
+            }
+          ]
+        }
+      },
+      {
+        "browser": "firefox",
+        "measurementComplete": true,
+        "performanceGate": {
+          "requiredThroughputGainPercent": 25,
+          "declaredConditionsMet": true,
+          "evaluable": true,
+          "passed": false,
+          "caseVerdicts": [
+            {
+              "caseId": "compact-turtlebot4-360r-static-1w",
+              "throughputGainPercent": 2.7879755772170167,
+              "passed": false
+            },
+            {
+              "caseId": "standard-picar-x-360r-moving-4w",
+              "throughputGainPercent": 3.8433825224812646,
+              "passed": false
+            },
+            {
+              "caseId": "large-ugv-rover-360r-moving-8w",
+              "throughputGainPercent": 4.097061154986648,
+              "passed": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

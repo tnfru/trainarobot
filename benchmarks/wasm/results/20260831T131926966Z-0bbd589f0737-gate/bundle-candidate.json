@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-bundle-report",
+  "createdAt": "2026-08-31T13:28:04.016Z",
+  "source": {
+    "revision": "bdfb9e177386d85e25d4d60d748c64d38b5e2c69",
+    "branch": "codex/wasm-hot-loop-benchmark",
+    "dirty": false
+  },
+  "distDirectory": "dist/client",
+  "manifestPresent": true,
+  "groups": {
+    "trainerWorker": {
+      "fileCount": 1,
+      "rawBytes": 1046751,
+      "gzipBytes": 181825,
+      "brotliBytes": 142767
+    },
+    "rolloutWorker": {
+      "fileCount": 1,
+      "rawBytes": 104867,
+      "gzipBytes": 31972,
+      "brotliBytes": 27765
+    },
+    "wasm": {
+      "fileCount": 2,
+      "rawBytes": 2130,
+      "gzipBytes": 1176,
+      "brotliBytes": 1118
+    },
+    "clientJavaScript": {
+      "fileCount": 23,
+      "rawBytes": 1755992,
+      "gzipBytes": 399421,
+      "brotliBytes": 330568
+    },
+    "allClientAssets": {
+      "fileCount": 45,
+      "rawBytes": 3214758,
+      "gzipBytes": 1788748,
+      "brotliBytes": 1716745
+    }
+  },
+  "assets": {
+    "trainerWorkers": [
+      {
+        "path": "_next/static/trainer.worker-B4N-g5F_.js",
+        "fileCount": 1,
+        "rawBytes": 1046751,
+        "gzipBytes": 181825,
+        "brotliBytes": 142767
+      }
+    ],
+    "rolloutWorkers": [
+      {
+        "path": "_next/static/rollout.worker-5_gaSSAT.js",
+        "fileCount": 1,
+        "rawBytes": 104867,
+        "gzipBytes": 31972,
+        "brotliBytes": 27765
+      }
+    ],
+    "wasm": [
+      {
+        "path": "_next/static/lidar-kernel-DBK7M2TF.wasm",
+        "fileCount": 1,
+        "rawBytes": 1065,
+        "gzipBytes": 588,
+        "brotliBytes": 559
+      },
+      {
+        "path": "_next/static/media/lidar-kernel.DBK7M2TF.wasm",
+        "fileCount": 1,
+        "rawBytes": 1065,
+        "gzipBytes": 588,
+        "brotliBytes": 559
+      }
+    ]
+  }
+}

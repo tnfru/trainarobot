@@ -1,0 +1,8 @@
+.venv/
+cuda/.venv/
+cuda/.uv-cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+results/round2-*-orchestrator.log

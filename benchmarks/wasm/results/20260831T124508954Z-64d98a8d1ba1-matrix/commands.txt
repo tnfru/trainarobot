@@ -1,0 +1,17 @@
+Source revision: 64d98a8d1ba120a6b65f86e4d14a5e88a8651d8b
+Branch: codex/wasm-hot-loop-benchmark
+Host: AMD Ryzen 7 5800X, Linux x86_64, Node v22.23.1
+Affinity: logical CPUs 0-7
+Browser order: Chromium 151.0.7922.34, then Firefox 153.0
+Preview: http://127.0.0.2:3000, strict port, headless fresh profiles
+
+npm ci
+npm run lint
+npm run test:simulation-profiler
+npm run test:wasm-benchmark
+npm run test:training-runtime
+npm run build
+taskset -c 0-7 node --cpu-prof --cpu-prof-dir=/tmp/train-a-robot-wasm-node-baseline-64d98a8 --cpu-prof-name=node-baseline.cpuprofile --experimental-strip-types scripts/wasm-node-profile.ts --scope=full --profile-steps=1024 --learner-samples=4096 --clone-iterations=4096 --output=/tmp/train-a-robot-wasm-node-baseline-64d98a8/node-profile.json
+npm run benchmark:wasm:browser -- --output benchmarks/wasm/results --scope matrix
+npm run build
+npm run benchmark:wasm:bundle -- --output=benchmarks/wasm/results/20260831T124508954Z-64d98a8d1ba1-matrix/bundle-baseline.json

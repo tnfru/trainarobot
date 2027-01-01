@@ -1,0 +1,284 @@
+{
+  "variantId": "current-defaults",
+  "level": 2,
+  "seed": 17,
+  "harnessRevision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+  "productRevision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+  "sourceOriginMainRevision": "7072529d47563745e52e934b00a3c25189dde837",
+  "sourceOriginMainMergeBase": "7072529d47563745e52e934b00a3c25189dde837",
+  "sourceDirty": false,
+  "resolvedConfig": {
+    "algorithmId": "ppo",
+    "learningRate": 0.0003,
+    "exploration": 0.7,
+    "explorationDecaySteps": 60000,
+    "goalReward": 18,
+    "collisionPenalty": 12,
+    "sparseReward": false,
+    "lidarRays": 60,
+    "lidarFrameStack": 1,
+    "rolloutEnvironments": 4,
+    "computeBackend": "auto",
+    "optimizerId": "adam",
+    "maxGradientNorm": 0.7,
+    "learningRateSchedule": "constant",
+    "learningRateFloorRatio": 0.1,
+    "normalizeRewardMagnitude": false,
+    "discountFactor": 0.99,
+    "ppoGaeLambda": 0.95,
+    "ppoClipRange": 0.2,
+    "ppoTargetKl": 0.01,
+    "ppoEntropyCoefficient": 0.002,
+    "ppoMinimumExplorationSigma": 0,
+    "ppoValueCoefficient": 2.3333333333333335,
+    "ppoRolloutSteps": 512,
+    "ppoEpochs": 2,
+    "ppoMinibatchSize": 64,
+    "dqnReplayCapacity": 12000,
+    "dqnWarmupTransitions": 1000,
+    "dqnBatchSize": 64,
+    "dqnLearnEverySteps": 8,
+    "dqnTargetSyncUpdates": 500,
+    "networkPreset": "balanced",
+    "networkDepth": 2,
+    "networkWidth": 32
+  },
+  "resolvedConfigSha256": "feb705b7ee240bcda09b941292129a103eaf563359ddb57a8a988d50471376c1",
+  "samples": 500000,
+  "updates": 976,
+  "evaluations": [
+    {
+      "evaluationIndex": 0,
+      "sample": 0,
+      "updateCount": 0,
+      "policyFingerprint": "c56f48b0965ecf16411dd391449295c0ef34a15ac355b006c5e64f19f94f7e0d",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-000-sample-000000000.json",
+      "successRate": 0,
+      "meanReward": -18.723018972218572
+    },
+    {
+      "evaluationIndex": 1,
+      "sample": 25000,
+      "updateCount": 48,
+      "policyFingerprint": "4700f914c0a2163db3643da7850ad6072676102edbdfc802b7f82df02978a425",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-001-sample-000025000.json",
+      "successRate": 0.8125,
+      "meanReward": 355.5102240894192
+    },
+    {
+      "evaluationIndex": 2,
+      "sample": 50000,
+      "updateCount": 97,
+      "policyFingerprint": "7cdf4bf2fdb5b15d0b6f3c10250bb1e0d2efb41f477732da12865bbfa2eb536c",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-002-sample-000050000.json",
+      "successRate": 0.8125,
+      "meanReward": 349.47708675257417
+    },
+    {
+      "evaluationIndex": 3,
+      "sample": 75000,
+      "updateCount": 146,
+      "policyFingerprint": "63bdf7feac489950fe7eaf6e73f2aa73bc86e6c80ff9c24883ad1f763a852ed7",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-003-sample-000075000.json",
+      "successRate": 0.8333333333333334,
+      "meanReward": 359.9152132454844
+    },
+    {
+      "evaluationIndex": 4,
+      "sample": 100000,
+      "updateCount": 195,
+      "policyFingerprint": "2e09a23704c761ce74af2c65a3d91dc0f79fe39a6559998e0f77e7208a6512df",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-004-sample-000100000.json",
+      "successRate": 0.7708333333333334,
+      "meanReward": 358.6665155488695
+    },
+    {
+      "evaluationIndex": 5,
+      "sample": 125000,
+      "updateCount": 244,
+      "policyFingerprint": "c272f4db6009d786f215343b185cdb781d6640695d2f4da778cf06b3f0677052",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-005-sample-000125000.json",
+      "successRate": 0.875,
+      "meanReward": 367.9260457484088
+    },
+    {
+      "evaluationIndex": 6,
+      "sample": 150000,
+      "updateCount": 292,
+      "policyFingerprint": "cbf50348c35f1d8020b5f19c321646c4af407a3cd63554d98f8df67c47114b86",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-006-sample-000150000.json",
+      "successRate": 0.8958333333333334,
+      "meanReward": 370.6829952411915
+    },
+    {
+      "evaluationIndex": 7,
+      "sample": 175000,
+      "updateCount": 341,
+      "policyFingerprint": "bd1b25bc5803e30c551e5b538b1712d2107c51cf49f58ee7da447482c4fb4ae6",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-007-sample-000175000.json",
+      "successRate": 0.8958333333333334,
+      "meanReward": 370.0544382621717
+    },
+    {
+      "evaluationIndex": 8,
+      "sample": 200000,
+      "updateCount": 390,
+      "policyFingerprint": "0cda0b95092d1311cadebd02550455471f48f3eb70761cf4ea0f7ce3b6391418",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-008-sample-000200000.json",
+      "successRate": 0.8958333333333334,
+      "meanReward": 370.8201669102896
+    },
+    {
+      "evaluationIndex": 9,
+      "sample": 225000,
+      "updateCount": 439,
+      "policyFingerprint": "171a241ca696c72355dec7793df006d4e79b766fcd6ab19be6e4ec84bdeb1f8f",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-009-sample-000225000.json",
+      "successRate": 0.8958333333333334,
+      "meanReward": 370.4798811260871
+    },
+    {
+      "evaluationIndex": 10,
+      "sample": 250000,
+      "updateCount": 488,
+      "policyFingerprint": "2bb4fe20fec128c91fbaa01b29cae4c3c4af0358885707b8373473990f08fb83",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-010-sample-000250000.json",
+      "successRate": 0.8333333333333334,
+      "meanReward": 363.2102443175342
+    },
+    {
+      "evaluationIndex": 11,
+      "sample": 275000,
+      "updateCount": 537,
+      "policyFingerprint": "ccdff1141562c2fa38e46535e8a79cdfb06baaed255b5f9eec9e1def94c421d4",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-011-sample-000275000.json",
+      "successRate": 0.875,
+      "meanReward": 369.1641242714213
+    },
+    {
+      "evaluationIndex": 12,
+      "sample": 300000,
+      "updateCount": 585,
+      "policyFingerprint": "2bd213e7441a4970a936dc180a69f0827f99f460a33386d39e675e630fb05ae2",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-012-sample-000300000.json",
+      "successRate": 0.875,
+      "meanReward": 369.100338657983
+    },
+    {
+      "evaluationIndex": 13,
+      "sample": 325000,
+      "updateCount": 634,
+      "policyFingerprint": "6a1031a9a5ecb9d7bcd391d6ac3753955285aa668a2309b5d203d1e8b2698c36",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-013-sample-000325000.json",
+      "successRate": 0.8541666666666666,
+      "meanReward": 367.5252871919544
+    },
+    {
+      "evaluationIndex": 14,
+      "sample": 350000,
+      "updateCount": 683,
+      "policyFingerprint": "29c2f5bb575343780e6d92dbeff88b3015d17d4b88380e0af01aa02872311b4d",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-014-sample-000350000.json",
+      "successRate": 0.875,
+      "meanReward": 369.12175133560135
+    },
+    {
+      "evaluationIndex": 15,
+      "sample": 375000,
+      "updateCount": 732,
+      "policyFingerprint": "58d86a47794c8c04f9418f4e3082480441c5b2244d4eb3b972d60d7dd67b9727",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-015-sample-000375000.json",
+      "successRate": 0.875,
+      "meanReward": 369.0555458630478
+    },
+    {
+      "evaluationIndex": 16,
+      "sample": 400000,
+      "updateCount": 781,
+      "policyFingerprint": "cdc0859a9e05a1f73b272e256a0fdb6017267f914a73481ed5b94c30cbacc31d",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-016-sample-000400000.json",
+      "successRate": 0.8958333333333334,
+      "meanReward": 370.7296543635066
+    },
+    {
+      "evaluationIndex": 17,
+      "sample": 425000,
+      "updateCount": 830,
+      "policyFingerprint": "0b0db0eb84c4cad44b6bd437d6deb1cdb18c186abcd687f63d008edd28ae292e",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-017-sample-000425000.json",
+      "successRate": 0.875,
+      "meanReward": 369.0796504151081
+    },
+    {
+      "evaluationIndex": 18,
+      "sample": 450000,
+      "updateCount": 878,
+      "policyFingerprint": "bf16eafaa5fbef31d1dd0dd70eb1807c956ab73cf2962826a783d6434577af10",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-018-sample-000450000.json",
+      "successRate": 0.8333333333333334,
+      "meanReward": 362.853985034551
+    },
+    {
+      "evaluationIndex": 19,
+      "sample": 475000,
+      "updateCount": 927,
+      "policyFingerprint": "d7062cb8914f94bf9998edf479a161be83e5c39328bc64161a17c93405a77b61",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-019-sample-000475000.json",
+      "successRate": 0.875,
+      "meanReward": 368.96890675909566
+    },
+    {
+      "evaluationIndex": 20,
+      "sample": 500000,
+      "updateCount": 976,
+      "policyFingerprint": "abc667916d171b50ca168e0da35156b49539443ab2f6f1211cf7e15911492119",
+      "rawPath": "raw/current-defaults/level-2/seed-17/evaluation-020-sample-000500000.json",
+      "successRate": 0.875,
+      "meanReward": 369.04974567710957
+    }
+  ],
+  "metrics": {
+    "finalSuccessRate": 0.875,
+    "finalMeanReward": 369.04974567710957,
+    "tailSuccessRate": 0.8708333333333333,
+    "tailMeanReward": 368.1363884498742,
+    "successAuc": 0.8395833333333335,
+    "meanRewardAuc": 356.37527092433726,
+    "peakSuccessRate": 0.8958333333333334,
+    "peakToFinalDrawdown": 0.02083333333333337
+  },
+  "diagnostics": {
+    "observedUpdates": 976,
+    "minimumSigma": 0.5758047736822136,
+    "finalSigma": 0.5765608072703676,
+    "maximumValueLoss": 287.1503322919121,
+    "meanPolicyEntropy": 2.147389620095071,
+    "earlyStopFrequency": 0.060450819672131145,
+    "meanExecutedEpochs": 1.9395491803278688
+  },
+  "checkpointComparison": {
+    "selectedAtSample": 150000,
+    "selectionSuccessRate": 0.8958333333333334,
+    "selectionMeanReward": 370.6829952411915,
+    "selectedPolicyFingerprint": "cbf50348c35f1d8020b5f19c321646c4af407a3cd63554d98f8df67c47114b86",
+    "finalPolicyFingerprint": "abc667916d171b50ca168e0da35156b49539443ab2f6f1211cf7e15911492119",
+    "selected": {
+      "successRate": 0.8229166666666666,
+      "meanReward": 353.38632416707486
+    },
+    "final": {
+      "successRate": 0.7604166666666666,
+      "meanReward": 348.5986612991829
+    },
+    "successRateDelta": 0.0625,
+    "meanRewardDelta": 4.7876628678919815,
+    "rawPath": "raw/current-defaults/level-2/seed-17/checkpoint-holdout.json"
+  },
+  "runtime": {
+    "trainingWallMs": 55824,
+    "selectionEvaluationWallMs": 5000,
+    "checkpointHoldoutWallMs": 937,
+    "totalWallMs": 61761
+  },
+  "rawPath": "runs/current-defaults-level-2-seed-17.json"
+}

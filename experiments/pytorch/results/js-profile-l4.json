@@ -1,0 +1,30 @@
+{
+  "lesson": 4,
+  "arena": {
+    "widthMeters": 6,
+    "heightMeters": 3
+  },
+  "environmentCount": 8,
+  "samples": 8192,
+  "updates": 16,
+  "wallSeconds": 1.557108866,
+  "stepsPerSecond": 5261.0322751832555,
+  "seconds": {
+    "policy": 0.0833112620000122,
+    "environment": 0.40697953099999906,
+    "transition": 0.04129258199999896,
+    "update": 1.0186888159999998
+  },
+  "share": {
+    "policy": 0.053503813265174865,
+    "environment": 0.2613687070226977,
+    "transition": 0.02651875080903878,
+    "update": 0.6542181078301046
+  },
+  "memory": {
+    "rssBeforeMiB": 104.16015625,
+    "rssAfterMiB": 137.16015625,
+    "heapDeltaMiB": 13.42138671875,
+    "arrayBufferDeltaMiB": 0.88330078125
+  }
+}

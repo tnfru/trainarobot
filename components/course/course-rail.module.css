@@ -1,0 +1,68 @@
+/* The course rail (issue #53): the lessons on one line of stations, this lesson open with its steps. */
+.railHead { margin-bottom: 4px; }
+.lessons { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.lesson { position: relative; }
+/* The circles cover the line that joins them. */
+.lesson > a, .current > .currentHead { position: relative; z-index: 1; }
+.lesson > a { display: flex; align-items: center; gap: 12px; padding: 6px 0; color: inherit; text-decoration: none; }
+.lesson > a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+/* The line from a lesson's station down to the next one; it centres on the 32px badge. */
+.lesson::after { position: absolute; z-index: 0; left: 15px; top: 38px; bottom: -4px; width: 2px; background: var(--line); content: ""; transform-origin: top; }
+.lesson:last-child::after { display: none; }
+.lineDone::after { background: var(--success); }
+.lineFilling::after { animation: fill .6s ease-out both; }
+.current .currentHead { display: flex; align-items: flex-start; gap: 12px; padding-top: 6px; }
+.current .currentHead > div { min-width: 0; }
+.checkPop { animation: pop .5s ease-out both; }
+.unlocked > a > span:first-child { border-color: var(--success); animation: glow 1.2s ease-out both; }
+
+/* This lesson's steps: done ones checked, the one on show open with its why and its screen. */
+.steps { display: grid; gap: 6px; margin: 12px 0 8px; padding: 0 0 0 44px; list-style: none; font-size: var(--type-readable); line-height: 1.35; }
+.steps > li { position: relative; }
+.steps > li::before { position: absolute; z-index: 1; left: -35px; top: .2em; width: 10px; height: 10px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--surface); content: ""; }
+.stepDone { color: var(--muted); }
+.steps > .stepDone::before { border-color: var(--success); background: var(--success); }
+.stepAhead { color: var(--muted); }
+.steps > .stepCurrent::before { border-color: var(--ink); background: var(--ink); }
+.stepLabel { font-weight: 750; }
+.why { margin: 2px 0 12px; color: var(--muted); font-size: var(--type-readable); line-height: 1.4; }
+/* The screen on show; each new screen fades in, so the steps read as one flow. It never moves:
+   a button sliding under the pointer would take a click meant for the spot beside it. */
+.body { display: flex; flex-direction: column; gap: 14px; animation: enter .22s ease-out backwards; }
+/* A done lesson's card sits under its steps, clear of the line. */
+.current > .body { padding-left: 44px; }
+
+@keyframes enter { from { opacity: 0; } }
+@keyframes fill { from { transform: scaleY(0); } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+
+/* The phone's strip above the arena; on wider screens the rail shows the list. */
+.strip { display: none; }
+
+@media (max-width: 900px) {
+  .strip { display: grid; gap: 6px; padding: 6px 14px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .stripButton { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; font: 700 var(--type-readable)/1.2 var(--font-geist-sans), Arial, sans-serif; text-align: left; }
+  .stripButton::after { content: "▾"; color: var(--muted); }
+  .stripButton[aria-expanded="true"]::after { content: "▴"; }
+  .stripStep { margin-left: auto; color: var(--muted); font-weight: 600; }
+  .stripTrack { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+  .stripTrack li { height: 4px; background: var(--line); }
+  .stripTrack .trackDone { background: var(--success); }
+  .stripTrack .trackCurrent { background: var(--ink); }
+  .stripList:not([hidden]) { display: grid; gap: 2px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .stripList a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 0; color: inherit; text-decoration: none; }
+  .stripList a[aria-current="page"] strong { text-decoration: underline; text-underline-offset: 3px; }
+  /* Under the arena only this lesson's screen stays; the strip holds the rest. */
+  .railHead, .lesson:not(.current), .steps > li:not(.stepCurrent), .current .currentHead > span, .lesson::after, .steps > li::before { display: none; }
+  .current .currentHead { padding-top: 0; }
+  .steps { margin: 8px 0 0; padding: 0; }
+  .current > .body { padding-left: 0; }
+  /* While a run plays, the card shrinks to its status line (course.module.css) and the step line goes too.
+     A training run keeps its one line of why: it has nothing to press, and 0 % at the start needs a reason. */
+  .running .stepLabel, .running:not(.training) .why { display: none; }
+  .running .steps { margin-top: 0; }
+  .training .why { margin-bottom: 8px; }
+  /* The guess screen says it is a guess itself; without these lines every answer fits above the button. */
+  .stepCurrent:has([data-step="predict"]) :is(.stepLabel, .why) { display: none; }
+}

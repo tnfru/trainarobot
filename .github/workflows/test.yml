@@ -1,0 +1,74 @@
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Every pull request: everything that needs no browser and finishes quickly.
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: checks-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Run the fast tests
+        run: npm run test:fast
+
+      - name: Build
+        run: npm run build
+
+  test:
+    # The full suite takes about 12 minutes. It runs on Dependabot PRs, which
+    # merge automatically, and on demand.
+    if: github.event_name == 'workflow_dispatch' || github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for the browser smokes
+        run: npx playwright install --with-deps chromium
+
+      # Ubuntu kills a Chromium that has no AppArmor profile when it sets up its
+      # sandbox. The pinned browser also keeps the training runs reproducible:
+      # Math.sin and friends round differently between Chromium versions.
+      - name: Use the pinned Chromium
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          echo "CHROMIUM_BIN=$(node -p 'require("playwright").chromium.executablePath()')" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: npm test

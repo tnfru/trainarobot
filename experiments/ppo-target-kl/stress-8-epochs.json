@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "ppo-target-kl",
+  "partial": false,
+  "sourceRevision": "f0ee4073dfc35a9aa2a4150d6573ef3ac9a6a2ab",
+  "createdAt": "2026-08-29T13:41:06.467Z",
+  "runtime": {
+    "node": "v22.23.1",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "protocol": {
+    "label": "stress-diagnostic-8-epochs",
+    "algorithm": "ppo",
+    "backend": "js-cpu",
+    "arena": {
+      "widthMeters": 6,
+      "heightMeters": 3
+    },
+    "robotId": "turtlebot3",
+    "rewardNormalization": false,
+    "network": [
+      64,
+      64
+    ],
+    "epochs": 8,
+    "rolloutSteps": 512,
+    "minibatchSize": 64,
+    "timeoutSemantics": "terminated-versus-truncated with timeout value bootstrapping",
+    "deterministicEvaluationEpisodes": 12,
+    "fixedEnvironmentStepBudget": 20000,
+    "freshPolicyPerRun": true
+  },
+  "options": {
+    "levels": [
+      2,
+      4
+    ],
+    "seeds": [
+      17
+    ],
+    "targets": [
+      0,
+      0.01
+    ],
+    "steps": 20000,
+    "evaluateEvery": 5000,
+    "evaluationEpisodes": 12,
+    "epochs": 8,
+    "outputPath": "experiments/ppo-target-kl/stress-8-epochs.json",
+    "label": "stress-diagnostic-8-epochs"
+  },
+  "aggregates": {
+    "2": {
+      "disabled": {
+        "seeds": 1,
+        "medianFinalSuccess": 0.166667,
+        "worstFinalSuccess": 0.166667,
+        "medianSuccessAuc": 0.083333,
+        "medianPeakToFinalDrawdown": 0,
+        "medianApproximateKl": 0.014157,
+        "medianP95ApproximateKl": 0.021737,
+        "medianClipFraction": 0.198417,
+        "medianEarlyStopFrequency": 0,
+        "medianExecutedEpochs": 8,
+        "medianTrainingWallMs": 17368
+      },
+      "0.010": {
+        "seeds": 1,
+        "medianFinalSuccess": 0.333333,
+        "worstFinalSuccess": 0.333333,
+        "medianSuccessAuc": 0.145833,
+        "medianPeakToFinalDrawdown": 0,
+        "medianApproximateKl": 0.015637,
+        "medianP95ApproximateKl": 0.032588,
+        "medianClipFraction": 0.232572,
+        "medianEarlyStopFrequency": 0.487179,
+        "medianExecutedEpochs": 5.410256,
+        "medianTrainingWallMs": 12981
+      }
+    },
+    "4": {
+      "disabled": {
+        "seeds": 1,
+        "medianFinalSuccess": 0.083333,
+        "worstFinalSuccess": 0.083333,
+        "medianSuccessAuc": 0.03125,
+        "medianPeakToFinalDrawdown": 0,
+        "medianApproximateKl": 0.013097,
+        "medianP95ApproximateKl": 0.023938,
+        "medianClipFraction": 0.192558,
+        "medianEarlyStopFrequency": 0,
+        "medianExecutedEpochs": 8,
+        "medianTrainingWallMs": 19717
+      },
+      "0.010": {
+        "seeds": 1,
+        "medianFinalSuccess": 0.166667,
+        "worstFinalSuccess": 0.166667,
+        "medianSuccessAuc": 0.041667,
+        "medianPeakToFinalDrawdown": 0,
+        "medianApproximateKl": 0.01536,
+        "medianP95ApproximateKl": 0.024323,
+        "medianClipFraction": 0.21895,
+        "medianEarlyStopFrequency": 0.512821,
+        "medianExecutedEpochs": 5.538462,
+        "medianTrainingWallMs": 14140
+      }
+    }
+  },
+  "runs": [
+    {
+      "level": 2,
+      "targetKl": 0,
+      "seed": 17,
+      "samples": 20000,
+      "updates": 39,
+      "evaluation": {
+        "final": {
+          "sample": 20000,
+          "successRate": 0.16666666666666666,
+          "meanReward": 203.6080535243057
+        },
+        "successAuc": 0.083333,
+        "peakSuccessRate": 0.166667,
+        "peakToFinalDrawdown": 0,
+        "checkpoints": [
+          {
+            "sample": 0,
+            "successRate": 0,
+            "meanReward": -9.050325320941935
+          },
+          {
+            "sample": 5000,
+            "successRate": 0,
+            "meanReward": 115.85389433589522
+          },
+          {
+            "sample": 10000,
+            "successRate": 0.08333333333333333,
+            "meanReward": 171.1205197626658
+          },
+          {
+            "sample": 15000,
+            "successRate": 0.16666666666666666,
+            "meanReward": 218.2463430709607
+          },
+          {
+            "sample": 20000,
+            "successRate": 0.16666666666666666,
+            "meanReward": 203.6080535243057
+          }
+        ]
+      },
+      "updatesDiagnostics": {
+        "observedUpdates": 39,
+        "meanApproximateKl": 0.01443,
+        "medianApproximateKl": 0.014157,
+        "p95ApproximateKl": 0.021737,
+        "maximumApproximateKl": 0.025861,
+        "meanClipFraction": 0.198417,
+        "meanExecutedEpochs": 8,
+        "earlyStopFrequency": 0
+      },
+      "runtime": {
+        "trainingWallMs": 17368,
+        "evaluationWallMs": 572,
+        "totalWallMs": 17940
+      }
+    },
+    {
+      "level": 2,
+      "targetKl": 0.01,
+      "seed": 17,
+      "samples": 20000,
+      "updates": 39,
+      "evaluation": {
+        "final": {
+          "sample": 20000,
+          "successRate": 0.3333333333333333,
+          "meanReward": 216.39392045815737
+        },
+        "successAuc": 0.145833,
+        "peakSuccessRate": 0.333333,
+        "peakToFinalDrawdown": 0,
+        "checkpoints": [
+          {
+            "sample": 0,
+            "successRate": 0,
+            "meanReward": -9.050325320941935
+          },
+          {
+            "sample": 5000,
+            "successRate": 0,
+            "meanReward": 149.10587182495152
+          },
+          {
+            "sample": 10000,
+            "successRate": 0.16666666666666666,
+            "meanReward": 206.65033905614015
+          },
+          {
+            "sample": 15000,
+            "successRate": 0.25,
+            "meanReward": 213.26829457527685
+          },
+          {
+            "sample": 20000,
+            "successRate": 0.3333333333333333,
+            "meanReward": 216.39392045815737
+          }
+        ]
+      },
+      "updatesDiagnostics": {
+        "observedUpdates": 39,
+        "meanApproximateKl": 0.016586,
+        "medianApproximateKl": 0.015637,
+        "p95ApproximateKl": 0.032588,
+        "maximumApproximateKl": 0.042836,
+        "meanClipFraction": 0.232572,
+        "meanExecutedEpochs": 5.410256,
+        "earlyStopFrequency": 0.487179
+      },
+      "runtime": {
+        "trainingWallMs": 12981,
+        "evaluationWallMs": 493,
+        "totalWallMs": 13474
+      }
+    },
+    {
+      "level": 4,
+      "targetKl": 0,
+      "seed": 17,
+      "samples": 20000,
+      "updates": 39,
+      "evaluation": {
+        "final": {
+          "sample": 20000,
+          "successRate": 0.08333333333333333,
+          "meanReward": 192.49454198516807
+        },
+        "successAuc": 0.03125,
+        "peakSuccessRate": 0.083333,
+        "peakToFinalDrawdown": 0,
+        "checkpoints": [
+          {
+            "sample": 0,
+            "successRate": 0,
+            "meanReward": -17.90705170171842
+          },
+          {
+            "sample": 5000,
+            "successRate": 0,
+            "meanReward": 71.27543410811866
+          },
+          {
+            "sample": 10000,
+            "successRate": 0,
+            "meanReward": 100.63556847183997
+          },
+          {
+            "sample": 15000,
+            "successRate": 0.08333333333333333,
+            "meanReward": 189.62675274082554
+          },
+          {
+            "sample": 20000,
+            "successRate": 0.08333333333333333,
+            "meanReward": 192.49454198516807
+          }
+        ]
+      },
+      "updatesDiagnostics": {
+        "observedUpdates": 39,
+        "meanApproximateKl": 0.01405,
+        "medianApproximateKl": 0.013097,
+        "p95ApproximateKl": 0.023938,
+        "maximumApproximateKl": 0.025449,
+        "meanClipFraction": 0.192558,
+        "meanExecutedEpochs": 8,
+        "earlyStopFrequency": 0
+      },
+      "runtime": {
+        "trainingWallMs": 19717,
+        "evaluationWallMs": 611,
+        "totalWallMs": 20328
+      }
+    },
+    {
+      "level": 4,
+      "targetKl": 0.01,
+      "seed": 17,
+      "samples": 20000,
+      "updates": 39,
+      "evaluation": {
+        "final": {
+          "sample": 20000,
+          "successRate": 0.16666666666666666,
+          "meanReward": 171.15314300282856
+        },
+        "successAuc": 0.041667,
+        "peakSuccessRate": 0.166667,
+        "peakToFinalDrawdown": 0,
+        "checkpoints": [
+          {
+            "sample": 0,
+            "successRate": 0,
+            "meanReward": -17.90705170171842
+          },
+          {
+            "sample": 5000,
+            "successRate": 0,
+            "meanReward": 85.0567764560376
+          },
+          {
+            "sample": 10000,
+            "successRate": 0,
+            "meanReward": 113.72468755718256
+          },
+          {
+            "sample": 15000,
+            "successRate": 0.08333333333333333,
+            "meanReward": 134.9612070438688
+          },
+          {
+            "sample": 20000,
+            "successRate": 0.16666666666666666,
+            "meanReward": 171.15314300282856
+          }
+        ]
+      },
+      "updatesDiagnostics": {
+        "observedUpdates": 39,
+        "meanApproximateKl": 0.015712,
+        "medianApproximateKl": 0.01536,
+        "p95ApproximateKl": 0.024323,
+        "maximumApproximateKl": 0.036775,
+        "meanClipFraction": 0.21895,
+        "meanExecutedEpochs": 5.538462,
+        "earlyStopFrequency": 0.512821
+      },
+      "runtime": {
+        "trainingWallMs": 14140,
+        "evaluationWallMs": 485,
+        "totalWallMs": 14625
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+/* Centred on the floor, wherever the stage placed it; never in the way of a click. */
+.cue {
+  position: absolute;
+  left: calc(var(--floor-left, 0px) + var(--floor-width, 100%) / 2);
+  top: calc(var(--floor-top, 0px) + var(--floor-height, 100%) / 2);
+  z-index: 4;
+  margin: 0;
+  padding: 12px 22px;
+  border: 2px solid var(--success);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  font: 750 clamp(20px, 1.6vw, 30px)/1.1 var(--font-geist-sans), Arial, sans-serif;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: pop .9s ease-out both;
+}
+/* A ring that pulses out once from the cue. */
+.cue::after {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--success);
+  content: "";
+  opacity: 0;
+  animation: pulse .9s ease-out both;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  35%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes pulse {
+  0% { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35, 1.8); }
+}

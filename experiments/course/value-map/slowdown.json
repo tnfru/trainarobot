@@ -1,0 +1,114 @@
+{
+  "lesson": "value-map",
+  "seed": 1337,
+  "samples": 60000,
+  "refreshMs": 2000,
+  "host": {
+    "cpus": 8,
+    "loadAverage": 20.4
+  },
+  "stepsPerSecond": {
+    "off": 1306,
+    "on": 1690
+  },
+  "wallSlowdown": -0.2942,
+  "slowdown": 0.0073,
+  "trainerWorkerShare": 0.00076,
+  "runs": {
+    "off": [
+      {
+        "stepsPerSecond": 1413.4856541998768,
+        "seconds": 42.448255362000005,
+        "refreshes": 0,
+        "refreshShare": 0,
+        "exportShare": 0,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 2134.96289809774,
+        "seconds": 28.103532878,
+        "refreshes": 0,
+        "refreshShare": 0,
+        "exportShare": 0,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1047.0117446387183,
+        "seconds": 57.30594743299999,
+        "refreshes": 0,
+        "refreshShare": 0,
+        "exportShare": 0,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1306.0257160792955,
+        "seconds": 45.940902435000055,
+        "refreshes": 0,
+        "refreshShare": 0,
+        "exportShare": 0,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1225.2484382199184,
+        "seconds": 48.96966046100005,
+        "refreshes": 0,
+        "refreshShare": 0,
+        "exportShare": 0,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      }
+    ],
+    "on": [
+      {
+        "stepsPerSecond": 1798.2728752156447,
+        "seconds": 33.365347844000006,
+        "refreshes": 15,
+        "refreshShare": 0.00903735745270311,
+        "exportShare": 0.0019382372484884264,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1606.186287349479,
+        "seconds": 37.355567328999996,
+        "refreshes": 17,
+        "refreshShare": 0.005960815239099513,
+        "exportShare": 0.0003815061319894213,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1701.587560911406,
+        "seconds": 35.261188656000016,
+        "refreshes": 17,
+        "refreshShare": 0.0063993635098751845,
+        "exportShare": 0.00031366353267036544,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1308.6741150017651,
+        "seconds": 45.847930598000005,
+        "refreshes": 22,
+        "refreshShare": 0.007569993704689008,
+        "exportShare": 0.0007566269741615931,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      },
+      {
+        "stepsPerSecond": 1690.2555367647117,
+        "seconds": 35.49759115999995,
+        "refreshes": 17,
+        "refreshShare": 0.007339666537536834,
+        "exportShare": 0.0008114093395906174,
+        "fingerprint": "6e53ae51",
+        "successRate": 0.57
+      }
+    ]
+  },
+  "sameTrainingState": true
+}

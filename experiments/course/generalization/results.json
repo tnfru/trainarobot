@@ -1,0 +1,339 @@
+{
+  "slug": "generalization",
+  "seeds": [
+    101,
+    17,
+    29,
+    47,
+    1337
+  ],
+  "engineFingerprint": "3867973c:4|2524099c:4",
+  "runs": {
+    "17": {
+      "a": {
+        "seed": 17,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.22,
+        "controlValue": null,
+        "successRate": 0.5,
+        "meanApproximateKl": 0.008832447150705703,
+        "meanReward": 304.2140871554364,
+        "firstReward": 168.2989199548746,
+        "timeoutShare": 0.17,
+        "sigmaStart": 0.6998639300264216,
+        "sigmaEnd": 0.6940413581962286,
+        "firstGoalTry": 63,
+        "tries": 241,
+        "collisionShare": 0.35269709543568467,
+        "pathLength": 3.8259627387628683,
+        "meanTurnRate": 1.4255156207083213,
+        "nearPayReturn": 152.5041808912807,
+        "trailWobble": 0.18968036162990237,
+        "wallMs": 20523,
+        "goalDriverReturn": 323.97132391118174
+      },
+      "b": {
+        "seed": 17,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.18,
+        "controlValue": null,
+        "successRate": 0.21,
+        "meanApproximateKl": 0.008716598183920187,
+        "meanReward": 172.92929092122188,
+        "firstReward": 138.84626063399818,
+        "timeoutShare": 0.06,
+        "sigmaStart": 0.7000756109480797,
+        "sigmaEnd": 0.6851666008637346,
+        "firstGoalTry": 62,
+        "tries": 345,
+        "collisionShare": 0.7130434782608696,
+        "pathLength": 2.3081232868859827,
+        "meanTurnRate": 1.4485851693981018,
+        "nearPayReturn": 88.08055639829395,
+        "trailWobble": 0.15188261560102306,
+        "wallMs": 19748,
+        "goalDriverReturn": 151.03855377974062
+      }
+    },
+    "29": {
+      "a": {
+        "seed": 29,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.36,
+        "controlValue": null,
+        "successRate": 0.57,
+        "meanApproximateKl": 0.008016836820971882,
+        "meanReward": 326.20009342102725,
+        "firstReward": 257.1063303271721,
+        "timeoutShare": 0.13,
+        "sigmaStart": 0.7010719250163243,
+        "sigmaEnd": 0.6794184534211509,
+        "firstGoalTry": 33,
+        "tries": 232,
+        "collisionShare": 0.2629310344827586,
+        "pathLength": 3.9702554646880763,
+        "meanTurnRate": 1.3187584913791859,
+        "nearPayReturn": 149.7236687583904,
+        "trailWobble": 0.14492607603748436,
+        "wallMs": 15256,
+        "goalDriverReturn": 320.46995595999016
+      },
+      "b": {
+        "seed": 29,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.44,
+        "controlValue": null,
+        "successRate": 0.21,
+        "meanApproximateKl": 0.008474304913263835,
+        "meanReward": 206.3476881641205,
+        "firstReward": 149.54876829718432,
+        "timeoutShare": 0.08,
+        "sigmaStart": 0.7007580000798275,
+        "sigmaEnd": 0.7001969695649655,
+        "firstGoalTry": 32,
+        "tries": 345,
+        "collisionShare": 0.7217391304347827,
+        "pathLength": 2.668700135592153,
+        "meanTurnRate": 1.352250240170707,
+        "nearPayReturn": 96.25870213329281,
+        "trailWobble": 0.14772579197669128,
+        "wallMs": 17237,
+        "goalDriverReturn": 146.6021610445971
+      }
+    },
+    "47": {
+      "a": {
+        "seed": 47,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.16,
+        "controlValue": null,
+        "successRate": 0.64,
+        "meanApproximateKl": 0.00904836525324322,
+        "meanReward": 313.2169861997225,
+        "firstReward": 211.07070262213338,
+        "timeoutShare": 0.06,
+        "sigmaStart": 0.7000358813498411,
+        "sigmaEnd": 0.6873254664748769,
+        "firstGoalTry": 38,
+        "tries": 252,
+        "collisionShare": 0.2896825396825397,
+        "pathLength": 3.66872776055715,
+        "meanTurnRate": 1.330627692095161,
+        "nearPayReturn": 135.06360161118332,
+        "trailWobble": 0.13407038507721775,
+        "wallMs": 15245,
+        "goalDriverReturn": 287.13805398249013
+      },
+      "b": {
+        "seed": 47,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.36,
+        "controlValue": null,
+        "successRate": 0.23,
+        "meanApproximateKl": 0.007685226788455281,
+        "meanReward": 205.7285554774622,
+        "firstReward": 136.48910600817956,
+        "timeoutShare": 0.1,
+        "sigmaStart": 0.699074031874167,
+        "sigmaEnd": 0.6863546396554945,
+        "firstGoalTry": 53,
+        "tries": 331,
+        "collisionShare": 0.6948640483383686,
+        "pathLength": 2.64668346388407,
+        "meanTurnRate": 1.353855844573117,
+        "nearPayReturn": 99.84412611424109,
+        "trailWobble": 0.12803094697059894,
+        "wallMs": 15300,
+        "goalDriverReturn": 156.46084583142044
+      }
+    },
+    "101": {
+      "a": {
+        "seed": 101,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.16,
+        "controlValue": null,
+        "successRate": 0.64,
+        "meanApproximateKl": 0.010141487729893187,
+        "meanReward": 352.3170534151219,
+        "firstReward": 267.10252906725543,
+        "timeoutShare": 0.08,
+        "sigmaStart": 0.6995072688901341,
+        "sigmaEnd": 0.6752212989609707,
+        "firstGoalTry": 36,
+        "tries": 232,
+        "collisionShare": 0.2801724137931034,
+        "pathLength": 4.19615030407233,
+        "meanTurnRate": 1.3158821682218713,
+        "nearPayReturn": 154.4675087838729,
+        "trailWobble": 0.15188773102928613,
+        "wallMs": 21673,
+        "goalDriverReturn": 293.1097328230321
+      },
+      "b": {
+        "seed": 101,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.46,
+        "controlValue": null,
+        "successRate": 0.15,
+        "meanApproximateKl": 0.00844842280149256,
+        "meanReward": 195.8880867324234,
+        "firstReward": 161.91847723147245,
+        "timeoutShare": 0.06,
+        "sigmaStart": 0.7000513573426429,
+        "sigmaEnd": 0.696681677330445,
+        "firstGoalTry": 39,
+        "tries": 345,
+        "collisionShare": 0.7217391304347827,
+        "pathLength": 2.5691250205925047,
+        "meanTurnRate": 1.3078875386619584,
+        "nearPayReturn": 85.96246706260459,
+        "trailWobble": 0.13490162509245415,
+        "wallMs": 24716,
+        "goalDriverReturn": 136.3665669753118
+      }
+    },
+    "1337": {
+      "a": {
+        "seed": 1337,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.18,
+        "controlValue": null,
+        "successRate": 0.57,
+        "meanApproximateKl": 0.00859028872349941,
+        "meanReward": 301.7985787888318,
+        "firstReward": 146.94449838403526,
+        "timeoutShare": 0.07,
+        "sigmaStart": 0.7008025439482284,
+        "sigmaEnd": 0.6936238987206346,
+        "firstGoalTry": 79,
+        "tries": 275,
+        "collisionShare": 0.4290909090909091,
+        "pathLength": 3.6359266335368687,
+        "meanTurnRate": 1.4799842622969492,
+        "nearPayReturn": 138.84836279195804,
+        "trailWobble": 0.14853363375680023,
+        "wallMs": 14265,
+        "goalDriverReturn": 308.3261500406277
+      },
+      "b": {
+        "seed": 1337,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "frozenTest": 0.18,
+        "controlValue": null,
+        "successRate": 0.27,
+        "meanApproximateKl": 0.008117533820567664,
+        "meanReward": 207.5321039934894,
+        "firstReward": 87.5997612590471,
+        "timeoutShare": 0.03,
+        "sigmaStart": 0.7008395206426735,
+        "sigmaEnd": 0.6988985604184513,
+        "firstGoalTry": 107,
+        "tries": 352,
+        "collisionShare": 0.7329545454545454,
+        "pathLength": 2.6921442818961463,
+        "meanTurnRate": 1.4892819552368817,
+        "nearPayReturn": 100.09676771506905,
+        "trailWobble": 0.14361178304482822,
+        "wallMs": 15281,
+        "goalDriverReturn": 141.85476039646414
+      }
+    }
+  },
+  "claims": [
+    {
+      "text": "Predict, verdict 1: robot A scores at least 10 points lower on the new floors than in practice",
+      "holds": {
+        "17": true,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 5,
+      "pass": true
+    },
+    {
+      "text": "Verdict 2: robot B practises at least 10 points lower than robot A",
+      "holds": {
+        "17": true,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 5,
+      "pass": true
+    },
+    {
+      "text": "Verdict 2: robot B shows no clear drop on the new floors (test not 10 points below practice)",
+      "holds": {
+        "17": true,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 5,
+      "pass": true
+    }
+  ],
+  "gates": [
+    {
+      "text": "Gate (issue #35): robot B beats robot A on the new floors by at least 10 points",
+      "holds": {
+        "17": false,
+        "29": false,
+        "47": true,
+        "101": true,
+        "1337": false
+      },
+      "count": 2,
+      "pass": false
+    },
+    {
+      "text": "Default claim (issue #35): robot B's practice predicts its test, practice and test less than 10 points apart",
+      "holds": {
+        "17": true,
+        "29": false,
+        "47": false,
+        "101": false,
+        "1337": true
+      },
+      "count": 2,
+      "pass": false
+    }
+  ],
+  "testFloorsDisjoint": {
+    "17": true,
+    "29": true,
+    "47": true,
+    "101": true,
+    "1337": true
+  },
+  "browser": {
+    "seed": 101,
+    "runs": {
+      "a": {
+        "successRate": 0.64,
+        "frozenTest": 0.16,
+        "seconds": 18.982
+      },
+      "b": {
+        "successRate": 0.15,
+        "frozenTest": 0.46,
+        "seconds": 27.514
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+**/logs/
+**/status/
+**/orchestrator.pid
+**/orchestrator.status
+**/quarantine/**/*.log
+**/quarantine/**/*.status

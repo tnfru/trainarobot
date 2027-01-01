@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-bundle-report",
+  "createdAt": "2026-08-31T13:30:25.163Z",
+  "source": {
+    "revision": "c0d7a6a5a0443bdf7bb1bd3907b1814bb5dc4aa9",
+    "branch": "codex/wasm-hot-loop-benchmark",
+    "dirty": false
+  },
+  "distDirectory": "dist/client",
+  "manifestPresent": true,
+  "groups": {
+    "trainerWorker": {
+      "fileCount": 1,
+      "rawBytes": 1044782,
+      "gzipBytes": 181254,
+      "brotliBytes": 142494
+    },
+    "rolloutWorker": {
+      "fileCount": 1,
+      "rawBytes": 96048,
+      "gzipBytes": 29309,
+      "brotliBytes": 25387
+    },
+    "wasm": {
+      "fileCount": 0,
+      "rawBytes": 0,
+      "gzipBytes": 0,
+      "brotliBytes": 0
+    },
+    "clientJavaScript": {
+      "fileCount": 23,
+      "rawBytes": 1745052,
+      "gzipBytes": 396121,
+      "brotliBytes": 327826
+    },
+    "allClientAssets": {
+      "fileCount": 43,
+      "rawBytes": 3201548,
+      "gzipBytes": 1784230,
+      "brotliBytes": 1712841
+    }
+  },
+  "assets": {
+    "trainerWorkers": [
+      {
+        "path": "_next/static/trainer.worker-DSakU_NP.js",
+        "fileCount": 1,
+        "rawBytes": 1044782,
+        "gzipBytes": 181254,
+        "brotliBytes": 142494
+      }
+    ],
+    "rolloutWorkers": [
+      {
+        "path": "_next/static/rollout.worker-CBFdreBQ.js",
+        "fileCount": 1,
+        "rawBytes": 96048,
+        "gzipBytes": 29309,
+        "brotliBytes": 25387
+      }
+    ],
+    "wasm": []
+  }
+}

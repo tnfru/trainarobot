@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-failure-path-evidence",
+  "sourceRevision": "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8",
+  "status": "passed",
+  "defaultCompatibility": {
+    "requestedBackend": "js",
+    "activeBackend": "js",
+    "fetchCalls": 0,
+    "compileCalls": 0,
+    "wasmMemoryBytes": 0
+  },
+  "loaderFallbacks": [
+    "webassembly-unavailable",
+    "fetch-unavailable",
+    "fetch-failed",
+    "fetch-http-error",
+    "array-buffer-failed",
+    "compile-failed-invalid-bytes",
+    "compile-failed-exception",
+    "memory-construction-failed",
+    "instantiate-failed",
+    "abi-validation-failed",
+    "runtime-trap-permanently-disables-wasm",
+    "memory-growth-failure-permanently-disables-wasm"
+  ],
+  "browserLoaderFallbacks": {
+    "status": "passed",
+    "browsers": ["chromium", "firefox"],
+    "casesPerBrowser": 12,
+    "defaultJsFetchCalls": 0,
+    "defaultJsCompileCalls": 0,
+    "verification": "browser-correctness-probes.json"
+  },
+  "browserLaunchFailure": {
+    "status": "passed",
+    "probeStartedAt": "2026-08-31T13:57:39.905Z",
+    "probeEndedAt": "2026-08-31T13:57:40.045Z",
+    "sourceRevision": "892866da929282b0ae918845ecd0e50fc0865ef0",
+    "sourceDirty": false,
+    "expectedExitCode": 1,
+    "observedFailure": "ENOENT for intentionally missing Chromium executable",
+    "durableProductMutation": false,
+    "machineLocalPathsRedacted": true,
+    "dirtyFilenamesPersisted": false,
+    "rawArtifact": "browser-launch-failure.json"
+  },
+  "rolloutWorkerFailure": {
+    "status": "passed",
+    "browsers": ["chromium", "firefox"],
+    "workerCountBeforeFailure": 4,
+    "workerCountAfterFallback": 0,
+    "failedAfterReady": true,
+    "completedBatchesBeforeFailure": 2,
+    "samplesBeforeFailure": 8,
+    "updatesBeforeFailure": 0,
+    "firstUpdateSampleAfterFallback": 520,
+    "expectedUpdateSampleWithoutCollectorClear": 512,
+    "runtimeErrors": 0,
+    "remainedRunning": true,
+    "behavior": "existing trainer worker discards partial collector state and falls back to inline JavaScript rollout collection",
+    "verification": "browser-correctness-probes.json"
+  }
+}

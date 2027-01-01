@@ -1,0 +1,7 @@
+logs/
+pids/
+status/
+contaminated/
+orchestrator.pid
+orchestrator.status
+orchestrator.log

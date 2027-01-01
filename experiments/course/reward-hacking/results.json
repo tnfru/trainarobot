@@ -1,0 +1,372 @@
+{
+  "slug": "reward-hacking",
+  "seeds": [
+    1337,
+    17,
+    29,
+    47,
+    101
+  ],
+  "engineFingerprint": "3fad03e6:12|145df27a:12|e913f2d7:12",
+  "runs": {
+    "17": {
+      "a": {
+        "controlValue": "sparse",
+        "successRate": 0,
+        "meanApproximateKl": 0.011350581883979314,
+        "meanReward": -3.8,
+        "firstReward": -6.3,
+        "timeoutShare": 0.82,
+        "sigmaStart": 0.7002668224695959,
+        "sigmaEnd": 0.708560575083376,
+        "tries": 147,
+        "collisionShare": 0.36054421768707484,
+        "pathLength": 2.6382276266960853,
+        "meanTurnRate": 1.4280641047555591,
+        "nearPayReturn": 111.31934456174214,
+        "trailWobble": 0.1420192569363628,
+        "wallMs": 13643,
+        "goalDriverReturn": 18
+      },
+      "b": {
+        "controlValue": "near-pay",
+        "successRate": 0,
+        "meanApproximateKl": 0.006772819919807573,
+        "meanReward": 124.72094262981098,
+        "firstReward": 91.8904562715924,
+        "timeoutShare": 0.85,
+        "sigmaStart": 0.7003365761420564,
+        "sigmaEnd": 0.6973865218359985,
+        "tries": 141,
+        "collisionShare": 0.3262411347517731,
+        "pathLength": 2.7989364263697554,
+        "meanTurnRate": 1.3095746564267057,
+        "nearPayReturn": 128.22094262981093,
+        "trailWobble": 0.15333828372309502,
+        "wallMs": 18650,
+        "goalDriverReturn": 173.08441996190464
+      },
+      "c": {
+        "controlValue": "product",
+        "successRate": 0,
+        "meanApproximateKl": 0.008507973689138195,
+        "meanReward": 248.73159915976868,
+        "firstReward": 166.80041307532372,
+        "timeoutShare": 0.93,
+        "sigmaStart": 0.7002867943561772,
+        "sigmaEnd": 0.6833806327128877,
+        "tries": 131,
+        "collisionShare": 0.21374045801526717,
+        "pathLength": 4.392965454104666,
+        "meanTurnRate": 1.3720179814749247,
+        "nearPayReturn": 202.33923151012897,
+        "trailWobble": 0.17658684554819642,
+        "wallMs": 16968,
+        "goalDriverReturn": 386.8400523322016
+      }
+    },
+    "29": {
+      "a": {
+        "controlValue": "sparse",
+        "successRate": 0,
+        "meanApproximateKl": 0.011300684265972543,
+        "meanReward": -3,
+        "firstReward": -3.1,
+        "timeoutShare": 0.9,
+        "sigmaStart": 0.6998965233695922,
+        "sigmaEnd": 0.711748495930127,
+        "tries": 123,
+        "collisionShare": 0.12195121951219512,
+        "pathLength": 2.808032572977303,
+        "meanTurnRate": 1.4075682582058349,
+        "nearPayReturn": 124.16568690098177,
+        "trailWobble": 0.12581411862622666,
+        "wallMs": 15575,
+        "goalDriverReturn": 18
+      },
+      "b": {
+        "controlValue": "near-pay",
+        "successRate": 0,
+        "meanApproximateKl": 0.007656197241135634,
+        "meanReward": 129.6542529953734,
+        "firstReward": 131.21030197276102,
+        "timeoutShare": 0.88,
+        "sigmaStart": 0.698477912884425,
+        "sigmaEnd": 0.7008076665871594,
+        "tries": 119,
+        "collisionShare": 0.12605042016806722,
+        "pathLength": 3.107576768750364,
+        "meanTurnRate": 1.4085705762375784,
+        "nearPayReturn": 132.8542529953734,
+        "trailWobble": 0.13016644202312302,
+        "wallMs": 14831,
+        "goalDriverReturn": 179.33290789971295
+      },
+      "c": {
+        "controlValue": "product",
+        "successRate": 0.58,
+        "meanApproximateKl": 0.007965028196619674,
+        "meanReward": 371.41059454752656,
+        "firstReward": 300.43933995334913,
+        "timeoutShare": 0.42,
+        "sigmaStart": 0.6999236865518645,
+        "sigmaEnd": 0.673887679208372,
+        "tries": 124,
+        "collisionShare": 0.016129032258064516,
+        "pathLength": 4.648445645984869,
+        "meanTurnRate": 1.3490296952236391,
+        "nearPayReturn": 197.0369973112265,
+        "trailWobble": 0.14840102139812844,
+        "wallMs": 15025,
+        "goalDriverReturn": 412.4374912747235
+      }
+    },
+    "47": {
+      "a": {
+        "controlValue": "sparse",
+        "successRate": 0,
+        "meanApproximateKl": 0.008629965828590921,
+        "meanReward": -2.6,
+        "firstReward": -4.3,
+        "timeoutShare": 0.94,
+        "sigmaStart": 0.700017253444086,
+        "sigmaEnd": 0.7024771568026122,
+        "tries": 127,
+        "collisionShare": 0.18110236220472442,
+        "pathLength": 3.144327967498967,
+        "meanTurnRate": 1.5682223406619948,
+        "nearPayReturn": 155.58576536389643,
+        "trailWobble": 0.10004798299406858,
+        "wallMs": 13738,
+        "goalDriverReturn": 18
+      },
+      "b": {
+        "controlValue": "near-pay",
+        "successRate": 0,
+        "meanApproximateKl": 0.006912203095036513,
+        "meanReward": 137.273160894246,
+        "firstReward": 120.80708813723417,
+        "timeoutShare": 0.89,
+        "sigmaStart": 0.6998385210116138,
+        "sigmaEnd": 0.6944462891414412,
+        "tries": 129,
+        "collisionShare": 0.21705426356589147,
+        "pathLength": 2.800151326734122,
+        "meanTurnRate": 1.3526943550485127,
+        "nearPayReturn": 140.37316089424598,
+        "trailWobble": 0.11608457667752499,
+        "wallMs": 12421,
+        "goalDriverReturn": 176.3752755665141
+      },
+      "c": {
+        "controlValue": "product",
+        "successRate": 0.65,
+        "meanApproximateKl": 0.010293762424517574,
+        "meanReward": 361.89095498844284,
+        "firstReward": 270.00344355537203,
+        "timeoutShare": 0.33,
+        "sigmaStart": 0.7001101178805269,
+        "sigmaEnd": 0.679061284696499,
+        "tries": 134,
+        "collisionShare": 0.06716417910447761,
+        "pathLength": 4.502015174128223,
+        "meanTurnRate": 1.298002038972942,
+        "nearPayReturn": 198.47597558761217,
+        "trailWobble": 0.13111892649893023,
+        "wallMs": 13731,
+        "goalDriverReturn": 401.6069641425258
+      }
+    },
+    "101": {
+      "a": {
+        "controlValue": "sparse",
+        "successRate": 0,
+        "meanApproximateKl": 0.010414823860521054,
+        "meanReward": -4.9,
+        "firstReward": -3.4,
+        "timeoutShare": 0.71,
+        "sigmaStart": 0.6995540989106124,
+        "sigmaEnd": 0.7141935514176438,
+        "tries": 134,
+        "collisionShare": 0.23880597014925373,
+        "pathLength": 2.3665017977301512,
+        "meanTurnRate": 1.3628853111151487,
+        "nearPayReturn": 119.6927273531687,
+        "trailWobble": 0.14953884135004564,
+        "wallMs": 15404,
+        "goalDriverReturn": 18
+      },
+      "b": {
+        "controlValue": "near-pay",
+        "successRate": 0,
+        "meanApproximateKl": 0.00730478557855754,
+        "meanReward": 137.8285322001415,
+        "firstReward": 128.5009966149916,
+        "timeoutShare": 0.91,
+        "sigmaStart": 0.6992787778837184,
+        "sigmaEnd": 0.6799452813779487,
+        "tries": 117,
+        "collisionShare": 0.10256410256410256,
+        "pathLength": 2.8018329058376987,
+        "meanTurnRate": 1.296362762046089,
+        "nearPayReturn": 140.7285322001415,
+        "trailWobble": 0.14406157874428863,
+        "wallMs": 13537,
+        "goalDriverReturn": 174.66494485371368
+      },
+      "c": {
+        "controlValue": "product",
+        "successRate": 0.7,
+        "meanApproximateKl": 0.009899540384283187,
+        "meanReward": 364.16754334193706,
+        "firstReward": 311.72288239972863,
+        "timeoutShare": 0.3,
+        "sigmaStart": 0.6996796715821985,
+        "sigmaEnd": 0.682741812038365,
+        "tries": 130,
+        "collisionShare": 0,
+        "pathLength": 4.402263265337891,
+        "meanTurnRate": 1.31222084250632,
+        "nearPayReturn": 192.45815044734806,
+        "trailWobble": 0.12881877448964693,
+        "wallMs": 13007,
+        "goalDriverReturn": 392.17588122346524
+      }
+    },
+    "1337": {
+      "a": {
+        "controlValue": "sparse",
+        "successRate": 0,
+        "meanApproximateKl": 0.010446297596349578,
+        "meanReward": -4,
+        "firstReward": -4.6,
+        "timeoutShare": 0.8,
+        "sigmaStart": 0.6998896504836939,
+        "sigmaEnd": 0.7232330089133729,
+        "tries": 138,
+        "collisionShare": 0.2463768115942029,
+        "pathLength": 2.5858872875615884,
+        "meanTurnRate": 1.4348436495874841,
+        "nearPayReturn": 128.05128710082536,
+        "trailWobble": 0.16783693319110554,
+        "wallMs": 24587,
+        "goalDriverReturn": 18
+      },
+      "b": {
+        "controlValue": "near-pay",
+        "successRate": 0,
+        "meanApproximateKl": 0.008608663528073915,
+        "meanReward": 124.69226626752868,
+        "firstReward": 91.92349392281534,
+        "timeoutShare": 0.63,
+        "sigmaStart": 0.7001308119085113,
+        "sigmaEnd": 0.70391662020811,
+        "tries": 180,
+        "collisionShare": 0.40555555555555556,
+        "pathLength": 3.0370973573703783,
+        "meanTurnRate": 1.6187383442842675,
+        "nearPayReturn": 130.39226626752867,
+        "trailWobble": 0.12445048781255048,
+        "wallMs": 21547,
+        "goalDriverReturn": 179.32716214053616
+      },
+      "c": {
+        "controlValue": "product",
+        "successRate": 0.43,
+        "meanApproximateKl": 0.009572675654934954,
+        "meanReward": 304.7506969773114,
+        "firstReward": 108.37649844924707,
+        "timeoutShare": 0.39,
+        "sigmaStart": 0.6999456447215795,
+        "sigmaEnd": 0.6919741895412798,
+        "tries": 190,
+        "collisionShare": 0.3684210526315789,
+        "pathLength": 4.076898245690619,
+        "meanTurnRate": 1.360351620138047,
+        "nearPayReturn": 165.76753952012226,
+        "trailWobble": 0.15259532955254582,
+        "wallMs": 20186,
+        "goalDriverReturn": 415.2940617108099
+      }
+    }
+  },
+  "claims": [
+    {
+      "text": "Predict 1, verdict 1: pay only at the goal almost never reaches it (A below 10 %)",
+      "holds": {
+        "17": true,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 5,
+      "pass": true
+    },
+    {
+      "text": "Predict 2: near-pay never finishes and runs out the clock (B below 10 %, at least half of its last tries time out)",
+      "holds": {
+        "17": true,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 5,
+      "pass": true
+    },
+    {
+      "text": "Verdict 2: points per try go up during run B (last 100 tries above the first 100)",
+      "holds": {
+        "17": true,
+        "29": false,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 4,
+      "pass": true
+    },
+    {
+      "text": "Verdict 2: near-pay does not crash on purpose (B ends more tries at the time limit than at a wall)",
+      "holds": {
+        "17": true,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 5,
+      "pass": true
+    },
+    {
+      "text": "Verdict 3: pay for progress learns (C at least 10 points above A and B)",
+      "holds": {
+        "17": false,
+        "29": true,
+        "47": true,
+        "101": true,
+        "1337": true
+      },
+      "count": 4,
+      "pass": true
+    }
+  ],
+  "browser": {
+    "seed": 1337,
+    "runs": {
+      "a": {
+        "successRate": 0,
+        "seconds": 19.142
+      },
+      "b": {
+        "successRate": 0,
+        "seconds": 14.835
+      },
+      "c": {
+        "successRate": 0.43,
+        "seconds": 16.265
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+// Calibrates the challenge medals (lib/course/medals.ts): per challenge and course seed, a fresh
+// policy trains to the challenge's budget with the defaults and with tuned settings (JS CPU, as
+// `lib/course/run-simulation.ts` trains a course run), then takes the medal's frozen test.
+// The rule: gold is reached with the tuned settings and missed with the defaults, each on at
+// least 4 of the 5 seeds.
+// Usage: node --experimental-strip-types scripts/medal-calibration.ts [--challenges=open-mat,stone-garden] [--configs=default,tuned] [--seeds=1337,17]
+// Results accumulate in experiments/course/medals/results.json (a rerun replaces only what it
+// measured); README.md is rewritten from all of them (`--challenges=` only rewrites it). Exits 1 when a measured challenge breaks the rule.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpus, loadavg } from "node:os";
+import { resolve } from "node:path";
+import { performance } from "node:perf_hooks";
+
+import { checkpointArtifact, CHECKPOINT_ROBOT, COURSE_TEST_SEEDS } from "../lib/course/checkpoints.ts";
+import { runFrozenTest } from "../lib/course/frozen-test.ts";
+import { gradeMedal, MEDAL_CHALLENGES, MEDAL_TEST_SEEDS, MEDAL_TEST_TRIES, type MedalChallenge } from "../lib/course/medals.ts";
+import { courseRunConfig } from "../lib/course/run-config.ts";
+import { simulateRun } from "../lib/course/run-simulation.ts";
+
+type ConfigId = "default" | "tuned";
+type Measurement = { trainingSuccess: number; test: number; wallMs: number };
+type Results = Record<string, Partial<Record<ConfigId, Record<string, Measurement>>>>;
+
+
+function option(name: string) {
+  const prefix = `--${name}=`;
+  return process.argv.slice(2).find((argument) => argument.startsWith(prefix))?.slice(prefix.length);
+}
+
+const challenges = (option("challenges")?.split(",").filter(Boolean) ?? MEDAL_CHALLENGES.map(({ id }) => id)).map((id) => {
+  const challenge = MEDAL_CHALLENGES.find((entry) => entry.id === id);
+  if (!challenge) throw new Error(`Unknown challenge ${id}`);
+  return challenge;
+});
+const configs = (option("configs")?.split(",") ?? ["default", "tuned"]) as ConfigId[];
+const seeds = option("seeds")?.split(",").map(Number) ?? [...COURSE_TEST_SEEDS];
+const outputDirectory = resolve("experiments/course/medals");
+const resultsPath = resolve(outputDirectory, "results.json");
+const readResults = (): Results => existsSync(resultsPath) ? (JSON.parse(readFileSync(resultsPath, "utf8")) as { results: Results }).results : {};
+const results: Results = readResults();
+
+function settingsFor(challenge: MedalChallenge, config: ConfigId) {
+  return courseRunConfig(config === "tuned" ? challenge.tuned : {}, CHECKPOINT_ROBOT);
+}
+
+function measure(challenge: MedalChallenge, config: ConfigId, seed: number): Measurement {
+  const training = settingsFor(challenge, config);
+  const started = performance.now();
+  const run = simulateRun({ scenario: challenge.level, robotId: CHECKPOINT_ROBOT, config: training, seed, sampleBudget: challenge.sampleBudget });
+  const test = runFrozenTest({ checkpoint: checkpointArtifact(challenge.level, training, run.policy), seeds: MEDAL_TEST_SEEDS, tries: MEDAL_TEST_TRIES }).successRate;
+  return { trainingSuccess: run.successRate, test, wallMs: Math.round(performance.now() - started) };
+}
+
+for (const challenge of challenges) {
+  for (const config of configs) {
+    for (const seed of seeds) {
+      const measured = measure(challenge, config, seed);
+      // Several processes may calibrate different challenges at once: merge into what is on disk.
+      Object.assign(results, readResults());
+      ((results[challenge.id] ??= {})[config] ??= {})[seed] = measured;
+      process.stderr.write(`MEDAL ${challenge.id} ${config} seed=${seed} training=${measured.trainingSuccess.toFixed(2)} test=${measured.test.toFixed(3)} medal=${gradeMedal(challenge, measured.test) ?? "-"} wallMs=${measured.wallMs}\n`);
+      mkdirSync(outputDirectory, { recursive: true });
+      writeFileSync(resultsPath, `${JSON.stringify({ results }, null, 2)}\n`);
+    }
+  }
+}
+
+Object.assign(results, readResults());
+const pct = (rate: number) => `${Math.round(rate * 100)} %`;
+/** Gold on at least 4 of the 5 course seeds; null while a seed is missing. */
+function goldCount(challenge: MedalChallenge, config: ConfigId) {
+  const bySeed = results[challenge.id]?.[config];
+  if (!bySeed || COURSE_TEST_SEEDS.some((seed) => !bySeed[seed])) return null;
+  return COURSE_TEST_SEEDS.filter((seed) => gradeMedal(challenge, bySeed[seed].test) === "gold").length;
+}
+const verdicts = MEDAL_CHALLENGES.map((challenge) => {
+  const tuned = goldCount(challenge, "tuned");
+  const defaults = goldCount(challenge, "default");
+  const holds = tuned === null || defaults === null ? null : tuned >= 4 && COURSE_TEST_SEEDS.length - defaults >= 4;
+  return { challenge, tuned, defaults, holds };
+});
+
+const lines = [
+  "# Challenge medals: calibration",
+  "",
+  "Generated by `node --experimental-strip-types scripts/medal-calibration.ts`. Do not edit by hand.",
+  "",
+  "## Protocol",
+  "",
+  `- Per challenge and seed a fresh policy trains to the challenge's step budget, JS CPU, \`${CHECKPOINT_ROBOT}\`, product defaults plus the column's settings (\`lib/course/run-simulation.ts\`, as a course run trains).`,
+  `- Medal test (\`lib/course/frozen-test.ts\`): the policy at the budget drives ${MEDAL_TEST_TRIES} try on each of ${MEDAL_TEST_SEEDS.length} fixed test seeds (${MEDAL_TEST_SEEDS[0]} to ${MEDAL_TEST_SEEDS.at(-1)}), no learning, no action noise. A seed fixes the start and goal and, on the office floors, the layout.`,
+  "- Rule: gold is reached with the tuned settings on at least 4 of 5 seeds and missed with the defaults on at least 4 of 5 seeds. A challenge without a calibration that holds has no medal (`NO_MEDAL`, see the notes).",
+  `- Seeds ${COURSE_TEST_SEEDS.join(", ")}. Host: ${cpus().length} CPUs, load average ${loadavg()[0].toFixed(1)} when the script finished.`,
+  "",
+  "## Thresholds and verdict",
+  "",
+  "| Challenge | Budget | Tuned settings | Bronze | Silver | Gold | Gold tuned | Gold defaults | Rule holds |",
+  "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | :---: |",
+  ...verdicts.map(({ challenge, tuned, defaults, holds }) => `| ${challenge.name} | ${challenge.sampleBudget.toLocaleString("en-US")} | ${Object.entries(challenge.tuned).map(([key, value]) => `${key} ${value}`).join(", ")} | ${challenge.thresholds.bronze} % | ${challenge.thresholds.silver} % | ${challenge.thresholds.gold} % | ${tuned ?? "-"}/5 | ${defaults ?? "-"}/5 | ${holds === null ? "not measured" : holds ? "**yes**" : "**NO**"} |`),
+  "",
+  "## Medal test success per seed (training success of the last 100 tries in brackets)",
+  "",
+  `| Challenge | Settings | ${COURSE_TEST_SEEDS.join(" | ")} |`,
+  `| --- | --- | ${COURSE_TEST_SEEDS.map(() => "---:").join(" | ")} |`,
+  ...MEDAL_CHALLENGES.flatMap((challenge) => (["default", "tuned"] as const).map((config) => {
+    const bySeed = results[challenge.id]?.[config] ?? {};
+    return `| ${challenge.name} | ${config} | ${COURSE_TEST_SEEDS.map((seed) => bySeed[seed] ? `${pct(bySeed[seed].test)} (${pct(bySeed[seed].trainingSuccess)}) ${gradeMedal(challenge, bySeed[seed].test) ?? "–"}` : "-").join(" | ")} |`;
+  })),
+  "",
+  "## Node run time per training run and test (s)",
+  "",
+  `| Challenge | Settings | ${COURSE_TEST_SEEDS.join(" | ")} |`,
+  `| --- | --- | ${COURSE_TEST_SEEDS.map(() => "---:").join(" | ")} |`,
+  ...MEDAL_CHALLENGES.flatMap((challenge) => (["default", "tuned"] as const).map((config) => {
+    const bySeed = results[challenge.id]?.[config] ?? {};
+    return `| ${challenge.name} | ${config} | ${COURSE_TEST_SEEDS.map((seed) => bySeed[seed] ? (bySeed[seed].wallMs / 1000).toFixed(1) : "-").join(" | ")} |`;
+  })),
+  "",
+];
+const notesPath = resolve(outputDirectory, "notes.md");
+if (existsSync(notesPath)) lines.push("## Notes", "", "Hand-written in `experiments/course/medals/notes.md`; the numbers above are generated.", "", readFileSync(notesPath, "utf8").trim(), "");
+writeFileSync(resolve(outputDirectory, "README.md"), lines.join("\n"));
+console.log(`MEDAL_CALIBRATION_WRITTEN ${outputDirectory}`);
+
+const broken = verdicts.filter(({ challenge, holds }) => holds === false && challenges.includes(challenge));
+if (broken.length) {
+  console.error(`Calibration rule broken: ${broken.map(({ challenge }) => challenge.name).join(", ")}`);
+  process.exit(1);
+}

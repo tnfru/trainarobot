@@ -1,0 +1,48 @@
+version: 2
+
+# Patch and minor updates of an ecosystem share one PR, which
+# .github/workflows/dependabot-merge.yml merges on green CI. Majors share a
+# second PR that waits for review, so one major never blocks the patches.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+      time: "04:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    allow:
+      - dependency-type: all
+    ignore:
+      # typescript-eslint refuses TypeScript 7 (typescript-eslint#10940).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node version we run, 22.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+      time: "04:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      github-actions-major:
+        patterns: ["*"]
+        update-types: [major]

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "generator": "scripts/generate-course-checkpoints.ts",
+  "sourceRevision": "ab98dbe2088f121902d779de18eaa652f819b7d5",
+  "runtime": {
+    "node": "v22.23.3",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "protocol": {
+    "floors": {
+      "open-mat": {
+        "trainingSamples": 80000,
+        "candidateSeeds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "stone-garden": {
+        "trainingSamples": 160000,
+        "candidateSeeds": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "selectionSeeds": [
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012
+    ],
+    "selectionTries": 2,
+    "testTries": 20,
+    "demoSearchSeeds": 200,
+    "demoGoalsInARow": 5
+  },
+  "training": {
+    "algorithmId": "ppo",
+    "learningRate": 0.0003,
+    "exploration": 0.7,
+    "explorationDecaySteps": 60000,
+    "goalReward": 18,
+    "collisionPenalty": 12,
+    "rewardPreset": "product",
+    "lidarRays": 60,
+    "lidarFrameStack": 1,
+    "rolloutEnvironments": 4,
+    "computeBackend": "cpu",
+    "optimizerId": "adam",
+    "maxGradientNorm": 0.7,
+    "learningRateSchedule": "constant",
+    "learningRateFloorRatio": 0.1,
+    "normalizeRewardMagnitude": false,
+    "discountFactor": 0.99,
+    "ppoGaeLambda": 0.95,
+    "ppoClipRange": 0.2,
+    "ppoTargetKl": 0.01,
+    "ppoEntropyCoefficient": 0.002,
+    "ppoMinimumExplorationSigma": 0,
+    "ppoValueCoefficient": 2.3333333333333335,
+    "ppoRolloutSteps": 512,
+    "ppoEpochs": 2,
+    "ppoMinibatchSize": 64,
+    "dqnReplayCapacity": 12000,
+    "dqnWarmupTransitions": 1000,
+    "dqnBatchSize": 64,
+    "dqnLearnEverySteps": 8,
+    "dqnTargetSyncUpdates": 500,
+    "networkPreset": "balanced",
+    "networkDepth": 2,
+    "networkWidth": 32
+  },
+  "checkpoints": {
+    "open-mat": {
+      "level": 1,
+      "asset": "/checkpoints/open-mat.policy.json",
+      "assetSha256": "f9950c31c09a63779905183e12abe38d07a1127f498345d40be51d979671fc48",
+      "trainingSamples": 80000,
+      "trainingSeed": 1,
+      "candidates": [
+        {
+          "seed": 1,
+          "trainingSuccessRate": 0.74,
+          "selectionSuccessRate": 1,
+          "wallMs": 14037
+        },
+        {
+          "seed": 2,
+          "trainingSuccessRate": 0.77,
+          "selectionSuccessRate": 1,
+          "wallMs": 14497
+        },
+        {
+          "seed": 3,
+          "trainingSuccessRate": 0.92,
+          "selectionSuccessRate": 1,
+          "wallMs": 14150
+        }
+      ],
+      "test": {
+        "seeds": [
+          1337,
+          17,
+          29,
+          47,
+          101
+        ],
+        "triesPerSeed": 20,
+        "goals": 100,
+        "tries": 100,
+        "successRate": 1,
+        "goalsPerSeed": {
+          "17": 20,
+          "29": 20,
+          "47": 20,
+          "101": 20,
+          "1337": 20
+        }
+      },
+      "demo": {
+        "seed": 1,
+        "steps": [
+          168,
+          334,
+          160,
+          333,
+          330
+        ]
+      }
+    },
+    "stone-garden": {
+      "level": 2,
+      "asset": "/checkpoints/stone-garden.policy.json",
+      "assetSha256": "316f76b3db4fdc0b7cdb54821c480c9a88680547d79fd0938dd6f432f47f297b",
+      "trainingSamples": 160000,
+      "trainingSeed": 1,
+      "candidates": [
+        {
+          "seed": 1,
+          "trainingSuccessRate": 0.74,
+          "selectionSuccessRate": 0.875,
+          "wallMs": 30660
+        },
+        {
+          "seed": 2,
+          "trainingSuccessRate": 0.79,
+          "selectionSuccessRate": 0.7916666666666666,
+          "wallMs": 47996
+        },
+        {
+          "seed": 3,
+          "trainingSuccessRate": 0.72,
+          "selectionSuccessRate": 0.8333333333333334,
+          "wallMs": 70405
+        }
+      ],
+      "test": {
+        "seeds": [
+          1337,
+          17,
+          29,
+          47,
+          101
+        ],
+        "triesPerSeed": 20,
+        "goals": 86,
+        "tries": 100,
+        "successRate": 0.86,
+        "goalsPerSeed": {
+          "17": 17,
+          "29": 17,
+          "47": 17,
+          "101": 18,
+          "1337": 17
+        }
+      },
+      "demo": {
+        "seed": 2,
+        "steps": [
+          316,
+          344,
+          240,
+          340,
+          156
+        ]
+      }
+    }
+  }
+}

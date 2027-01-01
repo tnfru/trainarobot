@@ -1,0 +1,357 @@
+{
+  "kind": "office-fixed-layout-memorization-check",
+  "environmentIdentity": "builtin:v7:lesson-5",
+  "arena": {
+    "widthMeters": 6,
+    "heightMeters": 3
+  },
+  "robotId": "turtlebot3",
+  "controller": {
+    "kind": "fixed-world-route-follower",
+    "note": "Diagnostic memorization baseline, not PPO and not a navigation-quality benchmark.",
+    "trainingSeed": 200361114,
+    "memorizedWaypoints": 4
+  },
+  "trainLayout": {
+    "episodes": 12,
+    "successes": 12,
+    "successRate": 1,
+    "meanSteps": 392,
+    "reasons": {
+      "goal": 12,
+      "collision": 0,
+      "timeout": 0
+    },
+    "runs": [
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      },
+      {
+        "seed": 200361114,
+        "domain": "training",
+        "success": true,
+        "reason": "goal",
+        "steps": 392
+      }
+    ]
+  },
+  "heldOutLayouts": {
+    "episodes": 32,
+    "successes": 1,
+    "successRate": 0.03125,
+    "meanSteps": 121.28125,
+    "reasons": {
+      "goal": 1,
+      "collision": 27,
+      "timeout": 4
+    },
+    "runs": [
+      {
+        "seed": 3975294295,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 41
+      },
+      {
+        "seed": 2159856218,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 64
+      },
+      {
+        "seed": 2623249086,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 70
+      },
+      {
+        "seed": 3719932541,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 66
+      },
+      {
+        "seed": 4239445627,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 22
+      },
+      {
+        "seed": 4018956659,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 25
+      },
+      {
+        "seed": 4134209296,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 52
+      },
+      {
+        "seed": 4168645875,
+        "domain": "held-out",
+        "success": false,
+        "reason": "timeout",
+        "steps": 540
+      },
+      {
+        "seed": 3044091193,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 60
+      },
+      {
+        "seed": 4133975321,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 65
+      },
+      {
+        "seed": 2576733470,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 67
+      },
+      {
+        "seed": 3019310185,
+        "domain": "held-out",
+        "success": false,
+        "reason": "timeout",
+        "steps": 540
+      },
+      {
+        "seed": 3637468919,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 35
+      },
+      {
+        "seed": 3163208303,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 44
+      },
+      {
+        "seed": 2677863448,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 55
+      },
+      {
+        "seed": 3686368687,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 58
+      },
+      {
+        "seed": 2254757040,
+        "domain": "held-out",
+        "success": false,
+        "reason": "timeout",
+        "steps": 540
+      },
+      {
+        "seed": 2153282335,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 35
+      },
+      {
+        "seed": 4199834162,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 38
+      },
+      {
+        "seed": 4205837843,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 45
+      },
+      {
+        "seed": 3488213369,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 60
+      },
+      {
+        "seed": 4041845869,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 68
+      },
+      {
+        "seed": 2516166368,
+        "domain": "held-out",
+        "success": true,
+        "reason": "goal",
+        "steps": 409
+      },
+      {
+        "seed": 3428423979,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 31
+      },
+      {
+        "seed": 3516220343,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 57
+      },
+      {
+        "seed": 2696236045,
+        "domain": "held-out",
+        "success": false,
+        "reason": "timeout",
+        "steps": 540
+      },
+      {
+        "seed": 2494623496,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 64
+      },
+      {
+        "seed": 3433080616,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 53
+      },
+      {
+        "seed": 3341437057,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 43
+      },
+      {
+        "seed": 3902417346,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 31
+      },
+      {
+        "seed": 3222713742,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 29
+      },
+      {
+        "seed": 2652411974,
+        "domain": "held-out",
+        "success": false,
+        "reason": "collision",
+        "steps": 34
+      }
+    ]
+  },
+  "heldOutDistribution": {
+    "seeds": 32,
+    "families": [
+      "cubicle-slalom",
+      "rooms-and-hall"
+    ],
+    "uniqueLayouts": 32
+  }
+}

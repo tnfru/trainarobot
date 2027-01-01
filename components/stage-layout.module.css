@@ -1,0 +1,58 @@
+/* One stage for the landing, the course and the lab: under the header the arena is the page, panels float on it. */
+.frame {
+  /* A page may widen its rail with --stage-rail-width. */
+  --rail-width: var(--stage-rail-width, clamp(380px, 25vw, 480px));
+  --rail-gap: 16px;
+  position: relative;
+  height: calc(100dvh - var(--topbar-height));
+  min-height: 560px;
+  overflow: hidden;
+  /* Its own stacking context: an arena under a HUD (z-index -1) stays above this background. */
+  isolation: isolate;
+  background: var(--stage-outside);
+}
+
+/*
+ * The arena host. Its padding is the room the overlays keep; the floor fits the rest
+ * (ArenaViewport), and the hall around the floor carries the floor's grid on, aligned
+ * through the --floor-* and --grid-step values ArenaViewport sets here.
+ */
+.stage {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  overflow: hidden;
+  background-color: var(--stage-outside);
+  background-image:
+    radial-gradient(circle at calc(var(--floor-left, 50%) + var(--floor-width, 0px) / 2) calc(var(--floor-top, 50%) + var(--floor-height, 0px) / 2), var(--stage-light), transparent 75%),
+    linear-gradient(var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px);
+  background-size: 100% 100%, var(--grid-step, 40px) var(--grid-step, 40px), var(--grid-step, 40px) var(--grid-step, 40px);
+  background-position: 0 0, var(--floor-left, 0px) var(--floor-top, 0px), var(--floor-left, 0px) var(--floor-top, 0px);
+}
+
+/* A full-height panel on the right edge of the stage; the floor keeps clear of it. */
+.withRail .stage { padding-right: calc(var(--rail-width) + 2 * var(--rail-gap)); }
+.rail {
+  position: absolute;
+  z-index: 3;
+  top: var(--rail-gap);
+  right: var(--rail-gap);
+  bottom: var(--rail-gap);
+  width: var(--rail-width);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .45);
+}
+
+/* The course: the same panel on the left edge (issue #53), the floor right of it. */
+.railLeft .stage { padding-right: 24px; padding-left: calc(var(--rail-width) + 2 * var(--rail-gap)); }
+.railLeft .rail { right: auto; left: var(--rail-gap); }
+
+/* Phone and narrow tablets: the floor on top at its own ratio, the panels flow below it. */
+@media (max-width: 900px) {
+  .frame { height: auto; min-height: 0; overflow: visible; background: transparent; }
+  .stage, .withRail .stage, .railLeft .stage { position: relative; inset: auto; aspect-ratio: 2 / 1; padding: 0; }
+  .rail { position: static; width: auto; overflow: visible; border: 0; background: transparent; box-shadow: none; }
+}

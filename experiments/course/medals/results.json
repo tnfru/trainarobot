@@ -1,0 +1,116 @@
+{
+  "results": {
+    "open-mat": {
+      "default": {
+        "17": {
+          "trainingSuccess": 0,
+          "test": 0,
+          "wallMs": 3432
+        },
+        "29": {
+          "trainingSuccess": 0.024390243902439025,
+          "test": 0.38,
+          "wallMs": 3345
+        },
+        "47": {
+          "trainingSuccess": 0.021739130434782608,
+          "test": 0.572,
+          "wallMs": 3174
+        },
+        "101": {
+          "trainingSuccess": 0.05,
+          "test": 0.732,
+          "wallMs": 3183
+        },
+        "1337": {
+          "trainingSuccess": 0.043478260869565216,
+          "test": 0.024,
+          "wallMs": 2378
+        }
+      },
+      "tuned": {
+        "17": {
+          "trainingSuccess": 0.03773584905660377,
+          "test": 0.584,
+          "wallMs": 2899
+        },
+        "29": {
+          "trainingSuccess": 0.37209302325581395,
+          "test": 1,
+          "wallMs": 2563
+        },
+        "47": {
+          "trainingSuccess": 0.5384615384615384,
+          "test": 1,
+          "wallMs": 2594
+        },
+        "101": {
+          "trainingSuccess": 0.5957446808510638,
+          "test": 1,
+          "wallMs": 2362
+        },
+        "1337": {
+          "trainingSuccess": 0.5862068965517241,
+          "test": 0.948,
+          "wallMs": 2623
+        }
+      }
+    },
+    "stone-garden": {
+      "tuned": {
+        "17": {
+          "trainingSuccess": 0.72,
+          "test": 0.884,
+          "wallMs": 17577
+        },
+        "29": {
+          "trainingSuccess": 0.83,
+          "test": 0.816,
+          "wallMs": 17056
+        },
+        "47": {
+          "trainingSuccess": 0.75,
+          "test": 0.788,
+          "wallMs": 17851
+        },
+        "101": {
+          "trainingSuccess": 0.77,
+          "test": 0.816,
+          "wallMs": 17718
+        },
+        "1337": {
+          "trainingSuccess": 0.71,
+          "test": 0.796,
+          "wallMs": 17409
+        }
+      },
+      "default": {
+        "17": {
+          "trainingSuccess": 0.66,
+          "test": 0.748,
+          "wallMs": 20047
+        },
+        "29": {
+          "trainingSuccess": 0.74,
+          "test": 0.776,
+          "wallMs": 18510
+        },
+        "47": {
+          "trainingSuccess": 0.75,
+          "test": 0.728,
+          "wallMs": 18588
+        },
+        "101": {
+          "trainingSuccess": 0.62,
+          "test": 0.756,
+          "wallMs": 18350
+        },
+        "1337": {
+          "trainingSuccess": 0.6,
+          "test": 0.716,
+          "wallMs": 19243
+        }
+      }
+    }
+  }
+}

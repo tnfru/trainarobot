@@ -1,0 +1,6 @@
+# Full benchmark output is reproducible but too large for normal review history.
+/*-full/
+/*-smoke/
+/*/checkpoints/
+/*/raw/
+/*/progress.json

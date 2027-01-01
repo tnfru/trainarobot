@@ -1,0 +1,65 @@
+{
+  "arena": "standard",
+  "config": {
+    "clip_range": 0.2,
+    "critic_learning_rate_multiplier": 2.3333333333333335,
+    "entropy_coefficient": 0.002,
+    "epochs": 4,
+    "exploration_sigma": 0.7,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "hidden_depth": 3,
+    "hidden_size": 512,
+    "learning_rate": 0.0003,
+    "max_gradient_norm": 0.5,
+    "minibatch_size": 64,
+    "rollout_samples": 512
+  },
+  "cuda_memory_fraction": null,
+  "device": "cpu",
+  "environments": 8,
+  "hardware": {
+    "cpu_count": 16,
+    "cuda_available": false,
+    "cuda_device": null,
+    "cuda_total_memory_mib": null,
+    "platform": "Linux-7.1.10-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.13.13",
+    "torch": "2.13.0+cpu",
+    "torch_cuda_build": null,
+    "torch_threads": 2
+  },
+  "kind": "throughput",
+  "last_update": {
+    "actor_loss": -0.002342345382203348,
+    "approximate_kl": 0.050069757271558046,
+    "clip_fraction": 0.4033203125,
+    "entropy": 2.132586471736431,
+    "value_loss": 14.857316359877586
+  },
+  "level": 2,
+  "memory": {
+    "cuda_allocator": null,
+    "maximum_rss_after_mib": 336.20703125,
+    "maximum_rss_before_mib": 307.8671875
+  },
+  "parameters": {
+    "actor": 560130,
+    "critic": 559617,
+    "exploration": 2,
+    "total": 1119749
+  },
+  "profile": {
+    "elapsed_seconds": 4.503798021999955,
+    "environment_seconds": 0.7616476760031219,
+    "policy_seconds": 0.6689340960037953,
+    "rollout_seconds": 1.4804121199999827,
+    "rollout_steps_per_second": 5533.594253470511,
+    "samples": 8192,
+    "steps_per_second": 1818.9092761229692,
+    "update_seconds": 3.0233859019999727,
+    "wall_seconds": 4.503798021999955
+  },
+  "samples": 8192,
+  "seed": 991
+}

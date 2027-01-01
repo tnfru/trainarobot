@@ -1,0 +1,450 @@
+{
+  "slug": "value-map",
+  "seeds": [
+    42,
+    17,
+    29,
+    47,
+    101
+  ],
+  "engineFingerprint": "84ec232e:8",
+  "runs": {
+    "17": {
+      "a": {
+        "seed": 17,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "controlValue": null,
+        "successRate": 0.66,
+        "meanApproximateKl": 0.010021452406096726,
+        "meanReward": 319.4089559414385,
+        "firstReward": 187.53113566502722,
+        "timeoutShare": 0.07,
+        "sigmaStart": 0.7006486017657994,
+        "sigmaEnd": 0.6890337664899316,
+        "firstGoalTry": 48,
+        "tries": 257,
+        "collisionShare": 0.36186770428015563,
+        "pathLength": 3.7846928735550294,
+        "meanTurnRate": 1.4115350400649793,
+        "nearPayReturn": 151.28052322808114,
+        "trailWobble": 0.18090262955343528,
+        "wallMs": 58929,
+        "goalDriverReturn": 323.97132391118174,
+        "values": {
+          "start": {
+            "minimum": -0.8130272166838804,
+            "maximum": 0.21220551858805584
+          },
+          "end": {
+            "minimum": 0.9963380710368639,
+            "maximum": 3.7047169518933,
+            "brightestGoalDistance": 5.376453291901642,
+            "darkestGoalDistance": 0.1767766952966369
+          }
+        },
+        "valueMap": {
+          "values": {
+            "start": {
+              "minimum": -0.8130272166838804,
+              "maximum": 0.21220551858805584
+            },
+            "end": {
+              "minimum": 0.9963380710368639,
+              "maximum": 3.7047169518933,
+              "brightestGoalDistance": 5.376453291901642,
+              "darkestGoalDistance": 0.1767766952966369
+            }
+          },
+          "reading": {
+            "far": 3.365956943659102,
+            "near": 2.023642610486395,
+            "nextToBlocks": 2.4530976503378907,
+            "openAtSameDistance": 2.641745931906309,
+            "distanceCorrelation": 0.8907523863973281,
+            "brightest": {
+              "goalDistance": 5.376453291901642,
+              "blockDistance": 1.5833313223564525
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.2572506924623856
+            }
+          },
+          "dragged": {
+            "far": 3.3332842914063963,
+            "near": 2.0657690085338825,
+            "nextToBlocks": 2.434171135837535,
+            "openAtSameDistance": 2.625135106032378,
+            "distanceCorrelation": 0.852397911426877,
+            "brightest": {
+              "goalDistance": 5.388065515563076,
+              "blockDistance": 1.8093354379360156
+            },
+            "darkest": {
+              "goalDistance": 1.5909902576697321,
+              "blockDistance": 0.16500000000000004
+            }
+          }
+        }
+      }
+    },
+    "29": {
+      "a": {
+        "seed": 29,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "controlValue": null,
+        "successRate": 0.71,
+        "meanApproximateKl": 0.010177659609365218,
+        "meanReward": 356.86906096583914,
+        "firstReward": 238.66098215507296,
+        "timeoutShare": 0.11,
+        "sigmaStart": 0.701285121289045,
+        "sigmaEnd": 0.673886012497971,
+        "firstGoalTry": 35,
+        "tries": 217,
+        "collisionShare": 0.21658986175115208,
+        "pathLength": 4.327756968345218,
+        "meanTurnRate": 1.3497254247260264,
+        "nearPayReturn": 172.49433125755397,
+        "trailWobble": 0.14741959666059645,
+        "wallMs": 49635,
+        "goalDriverReturn": 320.46995595999016,
+        "values": {
+          "start": {
+            "minimum": -0.9772138608583548,
+            "maximum": 0.42121850992812465
+          },
+          "end": {
+            "minimum": 1.2370655009785019,
+            "maximum": 3.585860084217592,
+            "brightestGoalDistance": 5.376453291901642,
+            "darkestGoalDistance": 0.1767766952966369
+          }
+        },
+        "valueMap": {
+          "values": {
+            "start": {
+              "minimum": -0.9772138608583548,
+              "maximum": 0.42121850992812465
+            },
+            "end": {
+              "minimum": 1.2370655009785019,
+              "maximum": 3.585860084217592,
+              "brightestGoalDistance": 5.376453291901642,
+              "darkestGoalDistance": 0.1767766952966369
+            }
+          },
+          "reading": {
+            "far": 3.3959280517580197,
+            "near": 2.0147782178446954,
+            "nextToBlocks": 2.538475085531535,
+            "openAtSameDistance": 2.6641133272775646,
+            "distanceCorrelation": 0.9317837661759244,
+            "brightest": {
+              "goalDistance": 5.376453291901642,
+              "blockDistance": 1.5833313223564525
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.2572506924623856
+            }
+          },
+          "dragged": {
+            "far": 3.3584845423257796,
+            "near": 2.0716127309016756,
+            "nextToBlocks": 2.4682327981710994,
+            "openAtSameDistance": 2.633888541867076,
+            "distanceCorrelation": 0.9033842615527343,
+            "brightest": {
+              "goalDistance": 5.388065515563076,
+              "blockDistance": 1.8093354379360156
+            },
+            "darkest": {
+              "goalDistance": 1.5909902576697321,
+              "blockDistance": 0.16500000000000004
+            }
+          }
+        }
+      }
+    },
+    "42": {
+      "a": {
+        "seed": 42,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "controlValue": null,
+        "successRate": 0.79,
+        "meanApproximateKl": 0.010257170485730481,
+        "meanReward": 368.04329336019765,
+        "firstReward": 247.3237978399224,
+        "timeoutShare": 0.05,
+        "sigmaStart": 0.6999609004067621,
+        "sigmaEnd": 0.6572046468993101,
+        "firstGoalTry": 34,
+        "tries": 219,
+        "collisionShare": 0.2146118721461187,
+        "pathLength": 4.292978965261433,
+        "meanTurnRate": 1.3015623286977571,
+        "nearPayReturn": 169.0388680941458,
+        "trailWobble": 0.14729041833517859,
+        "wallMs": 66865,
+        "goalDriverReturn": 274.1043487504823,
+        "values": {
+          "start": {
+            "minimum": -0.7375395027388456,
+            "maximum": 0.1221887069688352
+          },
+          "end": {
+            "minimum": 0.6713212933046707,
+            "maximum": 3.798179267688409,
+            "brightestGoalDistance": 5.445755227697991,
+            "darkestGoalDistance": 0.1767766952966369
+          }
+        },
+        "valueMap": {
+          "values": {
+            "start": {
+              "minimum": -0.7375395027388456,
+              "maximum": 0.1221887069688352
+            },
+            "end": {
+              "minimum": 0.6713212933046707,
+              "maximum": 3.798179267688409,
+              "brightestGoalDistance": 5.445755227697991,
+              "darkestGoalDistance": 0.1767766952966369
+            }
+          },
+          "reading": {
+            "far": 3.4755202190461976,
+            "near": 1.9735048261992953,
+            "nextToBlocks": 2.5141270109230853,
+            "openAtSameDistance": 2.650575883143829,
+            "distanceCorrelation": 0.9085010765597016,
+            "brightest": {
+              "goalDistance": 5.445755227697991,
+              "blockDistance": 2.0608304691876507
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.2572506924623856
+            }
+          },
+          "dragged": {
+            "far": 3.4451414002321794,
+            "near": 2.005725023641262,
+            "nextToBlocks": 2.4480435118699115,
+            "openAtSameDistance": 2.597980624996716,
+            "distanceCorrelation": 0.8949547194609834,
+            "brightest": {
+              "goalDistance": 5.376453291901642,
+              "blockDistance": 1.5842312650339763
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.0256266511565728
+            }
+          }
+        }
+      }
+    },
+    "47": {
+      "a": {
+        "seed": 47,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "controlValue": null,
+        "successRate": 0.86,
+        "meanApproximateKl": 0.01071597419766557,
+        "meanReward": 366.3319506805778,
+        "firstReward": 266.3623884389708,
+        "timeoutShare": 0.03,
+        "sigmaStart": 0.7001507317035853,
+        "sigmaEnd": 0.6562248144255338,
+        "firstGoalTry": 32,
+        "tries": 230,
+        "collisionShare": 0.16521739130434782,
+        "pathLength": 4.149762741123381,
+        "meanTurnRate": 1.3099583089817182,
+        "nearPayReturn": 163.0593409636642,
+        "trailWobble": 0.14924694777905365,
+        "wallMs": 62000,
+        "goalDriverReturn": 287.13805398249013,
+        "values": {
+          "start": {
+            "minimum": 0.07301607162164492,
+            "maximum": 0.6132670143239968
+          },
+          "end": {
+            "minimum": 1.0154636754358772,
+            "maximum": 3.588416294979659,
+            "brightestGoalDistance": 5.445755227697991,
+            "darkestGoalDistance": 0.1767766952966369
+          }
+        },
+        "valueMap": {
+          "values": {
+            "start": {
+              "minimum": 0.07301607162164492,
+              "maximum": 0.6132670143239968
+            },
+            "end": {
+              "minimum": 1.0154636754358772,
+              "maximum": 3.588416294979659,
+              "brightestGoalDistance": 5.445755227697991,
+              "darkestGoalDistance": 0.1767766952966369
+            }
+          },
+          "reading": {
+            "far": 3.3235797842277304,
+            "near": 2.2060916809579143,
+            "nextToBlocks": 2.629979692972899,
+            "openAtSameDistance": 2.761213290328902,
+            "distanceCorrelation": 0.8727503746305375,
+            "brightest": {
+              "goalDistance": 5.445755227697991,
+              "blockDistance": 2.0608304691876507
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.2572506924623856
+            }
+          },
+          "dragged": {
+            "far": 3.3101374335150835,
+            "near": 2.2528565797887103,
+            "nextToBlocks": 2.539696231550835,
+            "openAtSameDistance": 2.727235081736806,
+            "distanceCorrelation": 0.8519658244357052,
+            "brightest": {
+              "goalDistance": 5.4112152054783405,
+              "blockDistance": 1.4986269299766346
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.0256266511565728
+            }
+          }
+        }
+      }
+    },
+    "101": {
+      "a": {
+        "seed": 101,
+        "algorithmId": "ppo",
+        "epsilonAtBudget": null,
+        "controlValue": null,
+        "successRate": 0.8,
+        "meanApproximateKl": 0.010464441452976269,
+        "meanReward": 366.94598188829644,
+        "firstReward": 293.7654111131785,
+        "timeoutShare": 0.03,
+        "sigmaStart": 0.7002234112069344,
+        "sigmaEnd": 0.6568181248191172,
+        "firstGoalTry": 38,
+        "tries": 214,
+        "collisionShare": 0.1588785046728972,
+        "pathLength": 4.187641046979648,
+        "meanTurnRate": 1.3141347895270612,
+        "nearPayReturn": 158.06617229566697,
+        "trailWobble": 0.14411991169692878,
+        "wallMs": 61115,
+        "goalDriverReturn": 293.1097328230321,
+        "values": {
+          "start": {
+            "minimum": -0.30292924387578346,
+            "maximum": 0.46983674441213347
+          },
+          "end": {
+            "minimum": 1.1383750895531173,
+            "maximum": 3.822492567060373,
+            "brightestGoalDistance": 5.376453291901642,
+            "darkestGoalDistance": 0.1767766952966369
+          }
+        },
+        "valueMap": {
+          "values": {
+            "start": {
+              "minimum": -0.30292924387578346,
+              "maximum": 0.46983674441213347
+            },
+            "end": {
+              "minimum": 1.1383750895531173,
+              "maximum": 3.822492567060373,
+              "brightestGoalDistance": 5.376453291901642,
+              "darkestGoalDistance": 0.1767766952966369
+            }
+          },
+          "reading": {
+            "far": 3.4988781136765716,
+            "near": 2.059872569678088,
+            "nextToBlocks": 2.5664480450104787,
+            "openAtSameDistance": 2.7352198535018255,
+            "distanceCorrelation": 0.9002771919332021,
+            "brightest": {
+              "goalDistance": 5.376453291901642,
+              "blockDistance": 1.5833313223564525
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.2572506924623856
+            }
+          },
+          "dragged": {
+            "far": 3.4541551498290657,
+            "near": 2.0232590920261133,
+            "nextToBlocks": 2.5409076195995137,
+            "openAtSameDistance": 2.6638096086776164,
+            "distanceCorrelation": 0.8711983150362984,
+            "brightest": {
+              "goalDistance": 5.199158585771355,
+              "blockDistance": 1.962350516003469
+            },
+            "darkest": {
+              "goalDistance": 0.1767766952966369,
+              "blockDistance": 1.175558623104366
+            }
+          }
+        }
+      }
+    }
+  },
+  "claims": [
+    {
+      "text": "Predict, verdict: the trained map is brightest farther from the goal than its darkest cell",
+      "holds": {
+        "17": true,
+        "29": true,
+        "42": true,
+        "47": true,
+        "101": true
+      },
+      "count": 5,
+      "pass": true
+    },
+    {
+      "text": "Verdict: the darkest cell is within 0.5 m of the goal",
+      "holds": {
+        "17": true,
+        "29": true,
+        "42": true,
+        "47": true,
+        "101": true
+      },
+      "count": 5,
+      "pass": true
+    }
+  ],
+  "gates": [],
+  "testFloorsDisjoint": {},
+  "browser": {
+    "seed": 42,
+    "runs": {
+      "a": {
+        "successRate": 0.79,
+        "seconds": 70.963
+      }
+    }
+  }
+}

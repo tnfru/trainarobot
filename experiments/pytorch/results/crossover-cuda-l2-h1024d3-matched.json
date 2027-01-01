@@ -1,0 +1,80 @@
+{
+  "arena": "standard",
+  "config": {
+    "clip_range": 0.2,
+    "critic_learning_rate_multiplier": 2.3333333333333335,
+    "entropy_coefficient": 0.002,
+    "epochs": 4,
+    "exploration_sigma": 0.7,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "hidden_depth": 3,
+    "hidden_size": 1024,
+    "learning_rate": 0.0003,
+    "max_gradient_norm": 0.5,
+    "minibatch_size": 64,
+    "rollout_samples": 512
+  },
+  "cuda_memory_fraction": 0.2,
+  "device": "cuda:0",
+  "environments": 8,
+  "gpu_monitor": {
+    "framebuffer_mib_maximum": 308,
+    "memory_percent_maximum": 15,
+    "memory_percent_mean": 8.666666666666666,
+    "samples": 6,
+    "sm_percent_maximum": 34,
+    "sm_percent_mean": 20.666666666666668,
+    "sm_percent_p95": 34,
+    "source": "nvidia-smi pmon -s um -d 1"
+  },
+  "hardware": {
+    "cpu_count": 16,
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3070",
+    "cuda_total_memory_mib": 7816.9375,
+    "platform": "Linux-7.1.10-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.13.13",
+    "torch": "2.13.0+cu130",
+    "torch_cuda_build": "13.0",
+    "torch_threads": 2
+  },
+  "kind": "throughput",
+  "last_update": {
+    "actor_loss": 0.01779752067523077,
+    "approximate_kl": 0.08710678096394986,
+    "clip_fraction": 0.4873046875,
+    "entropy": 2.1577181816101074,
+    "value_loss": 6.970831215381622
+  },
+  "level": 2,
+  "memory": {
+    "cuda_allocator": {
+      "allocated_mib": 82.4404296875,
+      "maximum_allocated_mib": 90.86767578125,
+      "maximum_reserved_mib": 106.0,
+      "reserved_mib": 106.0
+    },
+    "maximum_rss_after_mib": 1620.41796875,
+    "maximum_rss_before_mib": 975.296875
+  },
+  "parameters": {
+    "actor": 2168834,
+    "critic": 2167809,
+    "exploration": 2,
+    "total": 4336645
+  },
+  "profile": {
+    "elapsed_seconds": 4.950986389000036,
+    "environment_seconds": 2.062770490000503,
+    "policy_seconds": 0.8070352810050281,
+    "rollout_seconds": 3.015095169999995,
+    "rollout_steps_per_second": 2716.9954970277154,
+    "samples": 8192,
+    "steps_per_second": 1654.6197780306481,
+    "update_seconds": 1.935891219000041,
+    "wall_seconds": 4.950986389000036
+  },
+  "samples": 8192,
+  "seed": 991
+}

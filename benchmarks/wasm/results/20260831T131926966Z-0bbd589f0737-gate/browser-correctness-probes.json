@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-browser-correctness-probes",
+  "status": "passed",
+  "candidateRevision": "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8",
+  "conditions": {
+    "serialBrowsers": true,
+    "freshContexts": true,
+    "locale": "en-US",
+    "timezone": "UTC",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "parity": {
+        "status": "passed",
+        "cases": 160,
+        "stepsPerCase": 64,
+        "terminalTransitions": 260,
+        "comparedValues": 3066984,
+        "maximumAbsoluteError": 2.9802169176917914e-8,
+        "maximumRelativeError": 5.957358417181612e-8,
+        "absoluteTolerance": 0.000002,
+        "relativeTolerance": 0.000005,
+        "deterministicRepeatedWasmTrace": true,
+        "wasmBytes": 1065,
+        "wasmMemoryBytes": 131072,
+        "fallbackReasons": [
+          "webassembly-unavailable",
+          "fetch-unavailable",
+          "fetch-failed: offline",
+          "fetch-http-404",
+          "array-buffer-failed: body failed",
+          "compile-failed: WebAssembly.compile(): expected magic word 00 61 73 6d, found 00 01 02 03 @+0",
+          "compile-failed: compiler failed",
+          "memory-failed: memory unavailable",
+          "instantiate-failed: link failed",
+          "abi-failed: unsupported ABI version",
+          "runtime-failed: kernel trapped",
+          "runtime-failed: WebAssembly.Memory.grow(): Maximum memory size exceeded"
+        ],
+        "defaultJsFetchCalls": 0,
+        "defaultJsCompileCalls": 0
+      },
+      "rolloutWorkerFailure": {
+        "status": "passed",
+        "readyWorkerCount": 4,
+        "fallbackWorkerCount": 0,
+        "samplesBeforeFailure": 8,
+        "updatesBeforeFailure": 0,
+        "firstUpdateSample": 520,
+        "firstUpdateCount": 1,
+        "fallbackReason": "A rollout worker stopped. Physics recovered inside the trainer worker.",
+        "runtimeErrors": [],
+        "remainedRunning": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0",
+      "parity": {
+        "status": "passed",
+        "cases": 160,
+        "stepsPerCase": 64,
+        "terminalTransitions": 260,
+        "comparedValues": 3066984,
+        "maximumAbsoluteError": 2.9802169176917914e-8,
+        "maximumRelativeError": 5.957358417181612e-8,
+        "absoluteTolerance": 0.000002,
+        "relativeTolerance": 0.000005,
+        "deterministicRepeatedWasmTrace": true,
+        "wasmBytes": 1065,
+        "wasmMemoryBytes": 131072,
+        "fallbackReasons": [
+          "webassembly-unavailable",
+          "fetch-unavailable",
+          "fetch-failed: offline",
+          "fetch-http-404",
+          "array-buffer-failed: body failed",
+          "compile-failed: wasm validation error: at offset 4: failed to match magic number",
+          "compile-failed: compiler failed",
+          "memory-failed: memory unavailable",
+          "instantiate-failed: link failed",
+          "abi-failed: unsupported ABI version",
+          "runtime-failed: kernel trapped",
+          "runtime-failed: failed to grow memory"
+        ],
+        "defaultJsFetchCalls": 0,
+        "defaultJsCompileCalls": 0
+      },
+      "rolloutWorkerFailure": {
+        "status": "passed",
+        "readyWorkerCount": 4,
+        "fallbackWorkerCount": 0,
+        "samplesBeforeFailure": 8,
+        "updatesBeforeFailure": 0,
+        "firstUpdateSample": 520,
+        "firstUpdateCount": 1,
+        "fallbackReason": "A rollout worker stopped. Physics recovered inside the trainer worker.",
+        "runtimeErrors": [],
+        "remainedRunning": true
+      }
+    }
+  ]
+}

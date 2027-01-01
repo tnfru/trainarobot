@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-browser-benchmark-runner-failure",
+  "status": "failed",
+  "startedAt": "2026-08-31T13:57:39.905Z",
+  "endedAt": "2026-08-31T13:57:40.045Z",
+  "source": {
+    "revision": "892866da929282b0ae918845ecd0e50fc0865ef0",
+    "shortRevision": "892866da9292",
+    "branch": "codex/wasm-hot-loop-benchmark",
+    "dirty": false,
+    "statusEntryCount": 0
+  },
+  "error": {
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, access '<tmp>/train-a-robot-missing-browsers/chromium-1234/chrome-linux64/chrome'",
+    "stack": "Error: ENOENT: no such file or directory, access '<tmp>/train-a-robot-missing-browsers/chromium-1234/chrome-linux64/chrome'\n    at async access (node:internal/fs/promises:606:10)\n    at async runBrowser (file://<repo>/scripts/run-wasm-browser-benchmark.mjs:396:3)\n    at async main (file://<repo>/scripts/run-wasm-browser-benchmark.mjs:587:20)"
+  }
+}

@@ -1,0 +1,18 @@
+Candidate revision: 0bbd589f0737f5f26c38f1fb432c31ba2669a4c8
+Harness patch SHA-256: 74e0239d90170d86e3b9e3cd138fc25596add221949b6b9cdb8010edecf0a2c6
+Result SHA-256: 7170fb2576e69008506326099cc73b6723841801f3d0544e9365570c355f9916
+Browsers: Chromium 151.0.7922.34, then Firefox 153.0
+Preview: http://127.0.0.2:3000, strict port, fresh contexts
+
+git worktree add --detach <candidate-worktree> 0bbd589f0737f5f26c38f1fb432c31ba2669a4c8
+cd <candidate-worktree>
+git apply --unidiff-zero <evidence-directory>/browser-correctness-harness.patch
+npm ci
+npx eslint benchmarks/wasm/browser-parity.ts benchmarks/wasm/failing-rollout-worker.ts benchmarks/wasm/trainer-fallback.ts benchmarks/wasm/vite.config.ts scripts/run-wasm-browser-correctness-probes.mjs
+npx tsc --noEmit --pretty false
+node scripts/run-wasm-browser-correctness-probes.mjs --output <result-directory>/browser-correctness-probes.json
+
+The repository-wide TypeScript command retains unrelated pre-existing errors, but reports no
+error in any correctness-probe file. The probe runner exits zero only when both browsers pass
+all 160 fixed-action rollout parity cases, loader fallbacks, determinism, and the after-ready
+rollout-worker crash recovery with collector clearing.

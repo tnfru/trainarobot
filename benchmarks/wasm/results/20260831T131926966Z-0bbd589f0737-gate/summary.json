@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-investigation-decision-summary",
+  "verdict": "reject-production-migration",
+  "gate": {
+    "requiredMedianEndToEndThroughputGainPercent": 25,
+    "rule": "every predeclared case must pass in every available browser",
+    "evaluable": true,
+    "passed": false,
+    "candidateRevision": "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8",
+    "finalJsOnlyBundleRevision": "c0d7a6a5a0443bdf7bb1bd3907b1814bb5dc4aa9",
+    "repetitionsPerBackend": 5,
+    "samplesPerRepetition": 4096,
+    "warmupSamplesPerRepetition": 512,
+    "pairedAlternatingOrder": true,
+    "cases": [
+      {
+        "browser": "chromium",
+        "browserVersion": "151.0.7922.34",
+        "caseId": "compact-turtlebot4-360r-static-1w",
+        "jsSamplesPerSecond": 2410.4042841159326,
+        "wasmSamplesPerSecond": 3178.6434890542164,
+        "gainPercent": 31.871798851372013,
+        "passed": true,
+        "jsWorkerStartupMedianMs": 12.399999998509884,
+        "wasmWorkerStartupMedianMs": 15.199999999254942,
+        "jsProfilePssDeltaKiB": 65976,
+        "wasmProfilePssDeltaKiB": 468
+      },
+      {
+        "browser": "chromium",
+        "browserVersion": "151.0.7922.34",
+        "caseId": "standard-picar-x-360r-moving-4w",
+        "jsSamplesPerSecond": 3062.658890379209,
+        "wasmSamplesPerSecond": 3653.5545446509377,
+        "gainPercent": 19.293550977156503,
+        "passed": false,
+        "jsWorkerStartupMedianMs": 22.399999998509884,
+        "wasmWorkerStartupMedianMs": 22.200000002980232,
+        "jsProfilePssDeltaKiB": 38189,
+        "wasmProfilePssDeltaKiB": -9634
+      },
+      {
+        "browser": "chromium",
+        "browserVersion": "151.0.7922.34",
+        "caseId": "large-ugv-rover-360r-moving-8w",
+        "jsSamplesPerSecond": 2767.3805823902953,
+        "wasmSamplesPerSecond": 3196.7532974304363,
+        "gainPercent": 15.515492078407034,
+        "passed": false,
+        "jsWorkerStartupMedianMs": 33,
+        "wasmWorkerStartupMedianMs": 33.30000000074506,
+        "jsProfilePssDeltaKiB": 8632,
+        "wasmProfilePssDeltaKiB": -3418
+      },
+      {
+        "browser": "firefox",
+        "browserVersion": "153.0",
+        "caseId": "compact-turtlebot4-360r-static-1w",
+        "jsSamplesPerSecond": 1940.2391193133374,
+        "wasmSamplesPerSecond": 1994.3325120994036,
+        "gainPercent": 2.7879755772170167,
+        "passed": false,
+        "jsWorkerStartupMedianMs": 19.339999999998327,
+        "wasmWorkerStartupMedianMs": 18.639999999999418,
+        "jsProfilePssDeltaKiB": 54017,
+        "wasmProfilePssDeltaKiB": 37994
+      },
+      {
+        "browser": "firefox",
+        "browserVersion": "153.0",
+        "caseId": "standard-picar-x-360r-moving-4w",
+        "jsSamplesPerSecond": 2842.1154886967615,
+        "wasmSamplesPerSecond": 2951.348858658066,
+        "gainPercent": 3.8433825224812646,
+        "passed": false,
+        "jsWorkerStartupMedianMs": 22.760000000002037,
+        "wasmWorkerStartupMedianMs": 25.580000000001746,
+        "jsProfilePssDeltaKiB": 49152,
+        "wasmProfilePssDeltaKiB": 33880
+      },
+      {
+        "browser": "firefox",
+        "browserVersion": "153.0",
+        "caseId": "large-ugv-rover-360r-moving-8w",
+        "jsSamplesPerSecond": 2888.045915417494,
+        "wasmSamplesPerSecond": 3006.3709227562426,
+        "gainPercent": 4.097061154986648,
+        "passed": false,
+        "jsWorkerStartupMedianMs": 34.54000000000087,
+        "wasmWorkerStartupMedianMs": 36.71999999998661,
+        "jsProfilePssDeltaKiB": 52202,
+        "wasmProfilePssDeltaKiB": 29428
+      }
+    ]
+  },
+  "dominantLoopEvidence": {
+    "selectedLoop": "scanLidar",
+    "nodeSerialProfile": {
+      "uniqueConfigurations": 160,
+      "measuredStepsPerConfiguration": 1024,
+      "lidarPercent": 90.7831,
+      "collisionPhysicsPercent": 2.1715,
+      "observationAssemblyPercent": 4.0585,
+      "moverInterpolationPercent": 0.983
+    },
+    "browserMatrix": {
+      "casesPerBrowser": 480,
+      "repetitionsPerCase": 3,
+      "chromiumLidarPercent": 77.33,
+      "firefoxLidarPercent": 66.81,
+      "deterministic": true
+    },
+    "learnerSimulationSharePercent": {
+      "oneWorker": 26.3,
+      "fourWorkers": 29.82,
+      "eightWorkers": 33.08
+    }
+  },
+  "parity": {
+    "passed": true,
+    "runtimes": ["node", "chromium-151.0.7922.34", "firefox-153.0"],
+    "sameCoveragePerRuntime": true,
+    "cases": 160,
+    "stepsPerCase": 64,
+    "terminalTransitions": 260,
+    "comparedValues": 3066984,
+    "maximumAbsoluteError": 2.9802169176917914e-8,
+    "maximumRelativeError": 5.957358417181612e-8,
+    "absoluteTolerance": 0.000002,
+    "relativeTolerance": 0.000005
+  },
+  "failureCoverage": {
+    "browserLoaderFallbacksPassed": true,
+    "loaderFallbackCasesPerBrowser": 12,
+    "defaultJsFetchCalls": 0,
+    "defaultJsCompileCalls": 0,
+    "rolloutWorkerFailure": {
+      "passedInBrowsers": ["chromium", "firefox"],
+      "failedAfterReady": true,
+      "workerCountBeforeFailure": 4,
+      "workerCountAfterFallback": 0,
+      "samplesBeforeFailure": 8,
+      "updatesBeforeFailure": 0,
+      "firstUpdateSampleAfterFallback": 520,
+      "runtimeErrors": 0,
+      "remainedRunning": true
+    },
+    "missingBrowserLaunchProbePassed": true
+  },
+  "wasmLoad": {
+    "kernelBytes": 1065,
+    "memoryBytesPerActiveWorker": 131072,
+    "aggregation": "median across 13 profile-pass worker initializations",
+    "chromiumProfilePassMedianMs": {
+      "workerInitializations": 13,
+      "fetch": 2.599999997764826,
+      "arrayBuffer": 0.4000000022351742,
+      "compile": 0.19999999925494194,
+      "instantiate": 0.09999999776482582,
+      "total": 3.599999997764826
+    },
+    "firefoxProfilePassMedianMs": {
+      "workerInitializations": 13,
+      "fetch": 3.780000000000001,
+      "arrayBuffer": 0.17999999999999972,
+      "compile": 0.22000000000000242,
+      "instantiate": 0.05999999999999872,
+      "total": 4.460000000000001
+    },
+    "chromiumFirstColdWorkerMs": {
+      "fetch": 3.7000000029802322,
+      "arrayBuffer": 0.5,
+      "compile": 0.10000000149011612,
+      "instantiate": 0.09999999776482582,
+      "total": 4.700000002980232
+    },
+    "firefoxFirstColdWorkerMs": {
+      "fetch": 2.6799999999999997,
+      "arrayBuffer": 0.18000000000000327,
+      "compile": 0.3999999999999986,
+      "instantiate": 0.08000000000000185,
+      "total": 3.639999999999999
+    },
+    "allWorkerInitializationMedianMs": {
+      "workerInitializationsPerBrowser": 78,
+      "chromium": {
+        "fetch": 3.900000000372529,
+        "arrayBuffer": 0.3999999985098839,
+        "compile": 0.19999999925494194,
+        "instantiate": 0,
+        "total": 5.050000000745058
+      },
+      "firefox": {
+        "fetch": 4.02,
+        "arrayBuffer": 0.17999999999999972,
+        "compile": 0.23999999999999844,
+        "instantiate": 0.05999999999999872,
+        "total": 4.760000000000002
+      }
+    }
+  },
+  "productionBundleBytes": {
+    "baseline": {
+      "rolloutWorker": {"raw": 96048, "gzip": 29309, "brotli": 25387},
+      "wasm": {"raw": 0, "gzip": 0, "brotli": 0},
+      "clientJavaScript": {"raw": 1745052, "gzip": 396123, "brotli": 327897},
+      "allClientAssets": {"raw": 3201548, "gzip": 1784230, "brotli": 1712910}
+    },
+    "candidate": {
+      "rolloutWorker": {"raw": 104867, "gzip": 31972, "brotli": 27765},
+      "wasm": {"raw": 2130, "gzip": 1176, "brotli": 1118},
+      "clientJavaScript": {"raw": 1755992, "gzip": 399421, "brotli": 330568},
+      "allClientAssets": {"raw": 3214758, "gzip": 1788748, "brotli": 1716745}
+    },
+    "candidateMinusBaseline": {
+      "rolloutWorker": {"raw": 8819, "gzip": 2663, "brotli": 2378},
+      "wasm": {"raw": 2130, "gzip": 1176, "brotli": 1118},
+      "clientJavaScript": {"raw": 10940, "gzip": 3298, "brotli": 2671},
+      "allClientAssets": {"raw": 13210, "gzip": 4518, "brotli": 3835}
+    },
+    "finalJsOnly": {
+      "rolloutWorker": {"raw": 96048, "gzip": 29309, "brotli": 25387},
+      "wasm": {"raw": 0, "gzip": 0, "brotli": 0},
+      "clientJavaScript": {"raw": 1745052, "gzip": 396121, "brotli": 327826},
+      "allClientAssets": {"raw": 3201548, "gzip": 1784230, "brotli": 1712841}
+    }
+  },
+  "finalTree": {
+    "productionWasmRuntimeRetained": false,
+    "activationPathRetained": false,
+    "wasmAssetCount": 0,
+    "assemblyScriptDependencyRetained": false,
+    "benchmarkAndRawEvidenceRetained": true,
+    "experimentalImplementationRevision": "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8"
+  },
+  "rawArtifacts": [
+    "../20260831T124508954Z-64d98a8d1ba1-matrix/node-profile.json",
+    "../20260831T124508954Z-64d98a8d1ba1-matrix/node-baseline.cpuprofile",
+    "../20260831T124508954Z-64d98a8d1ba1-matrix/chromium-baseline.json",
+    "../20260831T124508954Z-64d98a8d1ba1-matrix/firefox-baseline.json",
+    "chromium-comparison.json",
+    "firefox-comparison.json",
+    "browser-correctness-probes.json",
+    "browser-correctness-harness.patch",
+    "correctness-commands.txt",
+    "browser-launch-failure.json",
+    "parity.json",
+    "failure-probes.json",
+    "bundle-candidate.json",
+    "bundle-final.json",
+    "manifest.json",
+    "commands.txt"
+  ],
+  "limitations": [
+    "Linux recursive browser-process PSS includes browser support processes and can fall after garbage collection; raw snapshots are retained without claiming a memory win.",
+    "The benchmark mirrors real rollout collection and PPO work but does not render the UI.",
+    "Results are host- and browser-version-specific; the committed metadata records the exact environment."
+  ]
+}

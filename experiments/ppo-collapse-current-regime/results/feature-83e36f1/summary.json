@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "ppo-collapse-current-regime",
+  "partial": false,
+  "createdAt": "2026-08-31T14:32:21.507Z",
+  "completedAt": "2026-08-31T14:59:06.504Z",
+  "provenance": {
+    "harnessRevision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+    "productRevision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+    "productToHarnessChangedPaths": [],
+    "harnessOnlyProductDelta": true
+  },
+  "source": {
+    "revision": "83e36f10e1674efefd1d7970668b06de03558a2e",
+    "originMainRevision": "7072529d47563745e52e934b00a3c25189dde837",
+    "originMainMergeBase": "7072529d47563745e52e934b00a3c25189dde837",
+    "mergeHead": null,
+    "dirty": false,
+    "status": []
+  },
+  "options": {
+    "mode": "full",
+    "variants": [
+      "current-defaults",
+      "lr-floor-only",
+      "sigma-floor-only",
+      "combined"
+    ],
+    "levels": [
+      2,
+      4
+    ],
+    "seeds": [
+      17,
+      29,
+      47
+    ],
+    "steps": 500000,
+    "evaluateEvery": 25000,
+    "evaluationEpisodes": 48,
+    "checkpointHoldoutEpisodes": 96,
+    "candidateLearningRateFloorRatio": 0.15,
+    "candidateMinimumExplorationSigma": 0.1,
+    "requestedProductRevision": null,
+    "outputDirectory": "/tmp/pr13-feature-83e36f1-full",
+    "allowDirty": false
+  },
+  "protocolSufficiency": {
+    "sufficient": true,
+    "checks": {
+      "fullMode": true,
+      "cleanCommittedSource": true,
+      "harnessOnlyProductDelta": true,
+      "exactMainBaselineRevision": true,
+      "bothCurrentLevels": true,
+      "requiredSeeds": true,
+      "lateTrainingBudget": true,
+      "fixedBoundarySpacing": true,
+      "selectionEpisodes": true,
+      "disjointHoldoutEpisodes": true,
+      "preregisteredCandidateLearningRateFloor": true,
+      "preregisteredCandidateSigmaFloor": true
+    }
+  },
+  "aggregates": {
+    "current-defaults": {
+      "runs": 6,
+      "medianFinalSuccessRate": 0.666667,
+      "worstFinalSuccessRate": 0.354167,
+      "medianTailSuccessRate": 0.654167,
+      "medianSuccessAuc": 0.60599,
+      "medianPeakToFinalDrawdown": 0.09375,
+      "medianFinalMeanReward": 304.973808
+    },
+    "lr-floor-only": {
+      "runs": 6,
+      "medianFinalSuccessRate": 0.53125,
+      "worstFinalSuccessRate": 0.395833,
+      "medianTailSuccessRate": 0.485417,
+      "medianSuccessAuc": 0.54349,
+      "medianPeakToFinalDrawdown": 0.020833,
+      "medianFinalMeanReward": 300.512744
+    },
+    "sigma-floor-only": {
+      "runs": 6,
+      "medianFinalSuccessRate": 0.666667,
+      "worstFinalSuccessRate": 0.354167,
+      "medianTailSuccessRate": 0.654167,
+      "medianSuccessAuc": 0.60599,
+      "medianPeakToFinalDrawdown": 0.09375,
+      "medianFinalMeanReward": 304.973808
+    },
+    "combined": {
+      "runs": 6,
+      "medianFinalSuccessRate": 0.53125,
+      "worstFinalSuccessRate": 0.395833,
+      "medianTailSuccessRate": 0.485417,
+      "medianSuccessAuc": 0.54349,
+      "medianPeakToFinalDrawdown": 0.020833,
+      "medianFinalMeanReward": 300.512744
+    }
+  },
+  "productGates": {
+    "lr-floor-only": {
+      "status": "fail",
+      "eligibleForDefault": false,
+      "pairedRuns": 6,
+      "checks": {
+        "medianFinalSuccessDelta": {
+          "actual": 0.010417,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianTailSuccessDelta": {
+          "actual": -0.052083,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianSuccessAucDelta": {
+          "actual": -0.060677,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianDrawdownReduction": {
+          "actual": 0.041667,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstLevelMedianFinalSuccessDelta": {
+          "actual": 0,
+          "threshold": -0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstRunFinalSuccessDelta": {
+          "actual": -0.1875,
+          "threshold": -0.1,
+          "comparison": ">=",
+          "pass": false
+        }
+      },
+      "secondaryMeanReward": {
+        "medianFinalDelta": -4.090094,
+        "medianTailDelta": -9.850752,
+        "medianAucDelta": -10.003785
+      }
+    },
+    "sigma-floor-only": {
+      "status": "fail",
+      "eligibleForDefault": false,
+      "pairedRuns": 6,
+      "checks": {
+        "medianFinalSuccessDelta": {
+          "actual": 0,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianTailSuccessDelta": {
+          "actual": 0,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianSuccessAucDelta": {
+          "actual": 0,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": true
+        },
+        "medianDrawdownReduction": {
+          "actual": 0,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstLevelMedianFinalSuccessDelta": {
+          "actual": 0,
+          "threshold": -0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstRunFinalSuccessDelta": {
+          "actual": 0,
+          "threshold": -0.1,
+          "comparison": ">=",
+          "pass": true
+        }
+      },
+      "secondaryMeanReward": {
+        "medianFinalDelta": 0,
+        "medianTailDelta": 0,
+        "medianAucDelta": 0
+      }
+    },
+    "combined": {
+      "status": "fail",
+      "eligibleForDefault": false,
+      "pairedRuns": 6,
+      "checks": {
+        "medianFinalSuccessDelta": {
+          "actual": 0.010417,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianTailSuccessDelta": {
+          "actual": -0.052083,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianSuccessAucDelta": {
+          "actual": -0.060677,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianDrawdownReduction": {
+          "actual": 0.041667,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstLevelMedianFinalSuccessDelta": {
+          "actual": 0,
+          "threshold": -0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstRunFinalSuccessDelta": {
+          "actual": -0.1875,
+          "threshold": -0.1,
+          "comparison": ">=",
+          "pass": false
+        }
+      },
+      "secondaryMeanReward": {
+        "medianFinalDelta": -4.090094,
+        "medianTailDelta": -9.850752,
+        "medianAucDelta": -10.003785
+      }
+    }
+  },
+  "combinedAttributionGate": {
+    "eligibleForDefault": false,
+    "rule": "The combined candidate is eligible only when the combined and both single-factor gates pass."
+  },
+  "checkpointGates": {
+    "current-defaults": {
+      "status": "fail",
+      "supportsImmutableExportOnlyCheckpoint": false,
+      "explicitlyDoesNotValidate": [
+        "restoring a live training engine",
+        "pause/resume rewind",
+        "optimizer, replay, rollout, RNG, or environment restoration"
+      ],
+      "runs": 6,
+      "checks": {
+        "medianHoldoutSuccessDelta": {
+          "actual": 0.026042,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "medianHoldoutMeanRewardDelta": {
+          "actual": 3.596294,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": true
+        },
+        "holdoutWinRate": {
+          "actual": 0.666667,
+          "threshold": 0.6666666666666666,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstLevelMedianHoldoutSuccessDelta": {
+          "actual": -0.010417,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstRunHoldoutSuccessDelta": {
+          "actual": -0.135417,
+          "threshold": -0.05,
+          "comparison": ">=",
+          "pass": false
+        }
+      }
+    },
+    "lr-floor-only": {
+      "status": "fail",
+      "supportsImmutableExportOnlyCheckpoint": false,
+      "explicitlyDoesNotValidate": [
+        "restoring a live training engine",
+        "pause/resume rewind",
+        "optimizer, replay, rollout, RNG, or environment restoration"
+      ],
+      "runs": 6,
+      "checks": {
+        "medianHoldoutSuccessDelta": {
+          "actual": -0.041667,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianHoldoutMeanRewardDelta": {
+          "actual": -10.456526,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "holdoutWinRate": {
+          "actual": 0.333333,
+          "threshold": 0.6666666666666666,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstLevelMedianHoldoutSuccessDelta": {
+          "actual": -0.0625,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstRunHoldoutSuccessDelta": {
+          "actual": -0.104167,
+          "threshold": -0.05,
+          "comparison": ">=",
+          "pass": false
+        }
+      }
+    },
+    "sigma-floor-only": {
+      "status": "fail",
+      "supportsImmutableExportOnlyCheckpoint": false,
+      "explicitlyDoesNotValidate": [
+        "restoring a live training engine",
+        "pause/resume rewind",
+        "optimizer, replay, rollout, RNG, or environment restoration"
+      ],
+      "runs": 6,
+      "checks": {
+        "medianHoldoutSuccessDelta": {
+          "actual": 0.026042,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "medianHoldoutMeanRewardDelta": {
+          "actual": 3.596294,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": true
+        },
+        "holdoutWinRate": {
+          "actual": 0.666667,
+          "threshold": 0.6666666666666666,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstLevelMedianHoldoutSuccessDelta": {
+          "actual": -0.010417,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstRunHoldoutSuccessDelta": {
+          "actual": -0.135417,
+          "threshold": -0.05,
+          "comparison": ">=",
+          "pass": false
+        }
+      }
+    },
+    "combined": {
+      "status": "fail",
+      "supportsImmutableExportOnlyCheckpoint": false,
+      "explicitlyDoesNotValidate": [
+        "restoring a live training engine",
+        "pause/resume rewind",
+        "optimizer, replay, rollout, RNG, or environment restoration"
+      ],
+      "runs": 6,
+      "checks": {
+        "medianHoldoutSuccessDelta": {
+          "actual": -0.041667,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": false
+        },
+        "medianHoldoutMeanRewardDelta": {
+          "actual": -10.456526,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "holdoutWinRate": {
+          "actual": 0.333333,
+          "threshold": 0.6666666666666666,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstLevelMedianHoldoutSuccessDelta": {
+          "actual": -0.0625,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstRunHoldoutSuccessDelta": {
+          "actual": -0.104167,
+          "threshold": -0.05,
+          "comparison": ">=",
+          "pass": false
+        }
+      }
+    }
+  },
+  "checkpointFeatureVerdict": {
+    "verdict": "drop-or-disabled",
+    "evidenceSufficient": true,
+    "currentDefaults": {
+      "status": "fail",
+      "supportsImmutableExportOnlyCheckpoint": false,
+      "explicitlyDoesNotValidate": [
+        "restoring a live training engine",
+        "pause/resume rewind",
+        "optimizer, replay, rollout, RNG, or environment restoration"
+      ],
+      "runs": 6,
+      "checks": {
+        "medianHoldoutSuccessDelta": {
+          "actual": 0.026042,
+          "threshold": 0.02,
+          "comparison": ">=",
+          "pass": true
+        },
+        "medianHoldoutMeanRewardDelta": {
+          "actual": 3.596294,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": true
+        },
+        "holdoutWinRate": {
+          "actual": 0.666667,
+          "threshold": 0.6666666666666666,
+          "comparison": ">=",
+          "pass": true
+        },
+        "worstLevelMedianHoldoutSuccessDelta": {
+          "actual": -0.010417,
+          "threshold": 0,
+          "comparison": ">=",
+          "pass": false
+        },
+        "worstRunHoldoutSuccessDelta": {
+          "actual": -0.135417,
+          "threshold": -0.05,
+          "comparison": ">=",
+          "pass": false
+        }
+      }
+    },
+    "rule": "Only a passing current-defaults gate supports an immutable export-only checkpoint. This benchmark never supports live restore-on-pause."
+  },
+  "curatedEvidence": {
+    "bulkFieldsOmitted": [
+      "runs"
+    ],
+    "runSummaryPaths": [
+      "runs/current-defaults-level-2-seed-17.json",
+      "runs/lr-floor-only-level-2-seed-17.json",
+      "runs/sigma-floor-only-level-2-seed-17.json",
+      "runs/combined-level-2-seed-17.json",
+      "runs/current-defaults-level-2-seed-29.json",
+      "runs/lr-floor-only-level-2-seed-29.json",
+      "runs/sigma-floor-only-level-2-seed-29.json",
+      "runs/combined-level-2-seed-29.json",
+      "runs/current-defaults-level-2-seed-47.json",
+      "runs/lr-floor-only-level-2-seed-47.json",
+      "runs/sigma-floor-only-level-2-seed-47.json",
+      "runs/combined-level-2-seed-47.json",
+      "runs/current-defaults-level-4-seed-17.json",
+      "runs/lr-floor-only-level-4-seed-17.json",
+      "runs/sigma-floor-only-level-4-seed-17.json",
+      "runs/combined-level-4-seed-17.json",
+      "runs/current-defaults-level-4-seed-29.json",
+      "runs/lr-floor-only-level-4-seed-29.json",
+      "runs/sigma-floor-only-level-4-seed-29.json",
+      "runs/combined-level-4-seed-29.json",
+      "runs/current-defaults-level-4-seed-47.json",
+      "runs/lr-floor-only-level-4-seed-47.json",
+      "runs/sigma-floor-only-level-4-seed-47.json",
+      "runs/combined-level-4-seed-47.json"
+    ]
+  }
+}

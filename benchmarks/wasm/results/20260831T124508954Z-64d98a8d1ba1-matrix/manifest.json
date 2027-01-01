@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "wasm-browser-benchmark-run",
+  "status": "complete",
+  "startedAt": "2026-08-31T12:45:08.955Z",
+  "endedAt": "2026-08-31T12:56:04.811Z",
+  "source": {
+    "revision": "64d98a8d1ba120a6b65f86e4d14a5e88a8651d8b",
+    "shortRevision": "64d98a8d1ba1",
+    "branch": "codex/wasm-hot-loop-benchmark",
+    "dirty": false,
+    "statusEntries": []
+  },
+  "command": {
+    "cwd": "/workspace/train-a-robot",
+    "argv": [
+      "/usr/bin/node-22",
+      "/workspace/train-a-robot/scripts/run-wasm-browser-benchmark.mjs",
+      "--output",
+      "benchmarks/wasm/results",
+      "--scope",
+      "matrix"
+    ],
+    "normalizedOptions": {
+      "scope": "matrix",
+      "browsers": [
+        "chromium",
+        "firefox"
+      ],
+      "repetitions": 3,
+      "samples": 512,
+      "warmupSamples": 128,
+      "structuredCloneIterations": 64,
+      "caseIds": null,
+      "capturePhaseTrace": false,
+      "cpuAffinity": "0-7",
+      "host": "127.0.0.2",
+      "port": 3000,
+      "outputRoot": "/workspace/train-a-robot/benchmarks/wasm/results"
+    }
+  },
+  "host": {
+    "platform": "linux",
+    "release": "7.1.10-200.fc44.x86_64",
+    "architecture": "x64",
+    "node": "v22.23.1",
+    "cpu": {
+      "model": "AMD Ryzen 7 5800X 8-Core Processor",
+      "logicalCount": 16,
+      "speedMHzAtStart": [
+        3759,
+        3703,
+        3690,
+        3700,
+        3700,
+        3712,
+        3758,
+        4700,
+        3759,
+        3699,
+        3757,
+        3759,
+        3759,
+        1754,
+        4625,
+        4699
+      ]
+    },
+    "affinity": {
+      "requested": "0-7",
+      "before": "0-15",
+      "after": "0-7",
+      "commandOutput": "pid 34's current affinity list: 0-15\npid 34's new affinity list: 0-7"
+    },
+    "loadAverageAtStart": [
+      2.36,
+      2.45,
+      2.3
+    ],
+    "memoryBytesAtStart": {
+      "total": 33546964992,
+      "free": 18995212288
+    },
+    "cpuGovernor": "powersave",
+    "cpuBoost": "1",
+    "timezone": "Europe/Berlin"
+  },
+  "tooling": {
+    "node": "v22.23.1",
+    "vite": "8.0.13",
+    "playwright": "1.62.1"
+  },
+  "viteBuild": {
+    "startedFromCleanProcess": true,
+    "buildMs": 123.49394300000006,
+    "bundle": {
+      "totalBytes": 189440,
+      "totalGzipBytes": 56195,
+      "javascriptBytes": 189007,
+      "javascriptGzipBytes": 55929,
+      "assets": [
+        {
+          "path": "assets/index-1strqtu1.js",
+          "bytes": 92959,
+          "gzipBytes": 26554
+        },
+        {
+          "path": "assets/rollout.worker-DKZninUE.js",
+          "bytes": 96048,
+          "gzipBytes": 29375
+        },
+        {
+          "path": "index.html",
+          "bytes": 433,
+          "gzipBytes": 266
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "status": "complete",
+      "file": "chromium-baseline.json"
+    },
+    {
+      "browser": "firefox",
+      "status": "complete",
+      "file": "firefox-baseline.json"
+    }
+  ]
+}

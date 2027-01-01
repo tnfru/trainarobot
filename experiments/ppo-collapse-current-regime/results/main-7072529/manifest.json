@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "ppo-collapse-current-regime",
+  "createdAt": "2026-08-31T14:08:15.893Z",
+  "provenance": {
+    "harnessRevision": "b80ef41ced2e806c9a147fb8f5645e451fab7fa1",
+    "productRevision": "7072529d47563745e52e934b00a3c25189dde837",
+    "productToHarnessChangedPaths": [
+      "experiments/ppo-collapse-current-regime/PROTOCOL.md",
+      "package.json",
+      "scripts/ppo-collapse-current-regime.ts"
+    ],
+    "harnessOnlyProductDelta": true
+  },
+  "source": {
+    "revision": "b80ef41ced2e806c9a147fb8f5645e451fab7fa1",
+    "originMainRevision": "7072529d47563745e52e934b00a3c25189dde837",
+    "originMainMergeBase": "7072529d47563745e52e934b00a3c25189dde837",
+    "mergeHead": null,
+    "dirty": false,
+    "status": []
+  },
+  "options": {
+    "mode": "full",
+    "variants": [
+      "current-defaults"
+    ],
+    "levels": [
+      2,
+      4
+    ],
+    "seeds": [
+      17,
+      29,
+      47
+    ],
+    "steps": 500000,
+    "evaluateEvery": 25000,
+    "evaluationEpisodes": 48,
+    "checkpointHoldoutEpisodes": 96,
+    "candidateLearningRateFloorRatio": 0.15,
+    "candidateMinimumExplorationSigma": 0.1,
+    "requestedProductRevision": "7072529d47563745e52e934b00a3c25189dde837",
+    "outputDirectory": "/tmp/pr13-main-7072529-full",
+    "allowDirty": false
+  },
+  "protocol": {
+    "algorithm": "ppo",
+    "implementation": "product JavaScript CPU training engine",
+    "currentProductDefaults": {
+      "algorithmId": "ppo",
+      "learningRate": 0.0003,
+      "exploration": 0.7,
+      "explorationDecaySteps": 60000,
+      "goalReward": 18,
+      "collisionPenalty": 12,
+      "sparseReward": false,
+      "lidarRays": 60,
+      "lidarFrameStack": 1,
+      "rolloutEnvironments": 4,
+      "computeBackend": "auto",
+      "optimizerId": "adam",
+      "maxGradientNorm": 0.7,
+      "learningRateSchedule": "constant",
+      "normalizeRewardMagnitude": false,
+      "discountFactor": 0.99,
+      "ppoGaeLambda": 0.95,
+      "ppoClipRange": 0.2,
+      "ppoTargetKl": 0.01,
+      "ppoEntropyCoefficient": 0.002,
+      "ppoValueCoefficient": 2.3333333333333335,
+      "ppoRolloutSteps": 512,
+      "ppoEpochs": 2,
+      "ppoMinibatchSize": 64,
+      "dqnReplayCapacity": 12000,
+      "dqnWarmupTransitions": 1000,
+      "dqnBatchSize": 64,
+      "dqnLearnEverySteps": 8,
+      "dqnTargetSyncUpdates": 500,
+      "networkPreset": "balanced",
+      "networkDepth": 2,
+      "networkWidth": 32
+    },
+    "currentProductDefaultsSha256": "b3b3e9520b1bdc2175f26a7195bc70062fc32b854b5473d73ef52cb43d058e9b",
+    "arena": {
+      "widthMeters": 6,
+      "heightMeters": 3
+    },
+    "robotId": "turtlebot3",
+    "sensorRigId": "tb3-lds-02",
+    "trainingBatchSemantics": "all collector actions are selected before the batch is stepped and recorded",
+    "evaluationPolicy": "deterministic actor mean",
+    "evaluationIsolation": {
+      "freshEnvironmentPerEpisode": true,
+      "fixedSelectionEpisodesAcrossBoundariesAndVariants": true,
+      "disjointCheckpointHoldoutEpisodes": true,
+      "separateSeedNamespaces": true,
+      "consumesTrainingPolicyRandomState": false,
+      "recordsEvaluationTransitionsIntoTraining": false
+    },
+    "checkpointSelection": {
+      "fixedSampleBoundariesOnly": true,
+      "immutableActorExportSnapshots": true,
+      "rule": "strictly higher fixed-selection-suite success rate; equal success retains the earlier boundary",
+      "comparison": "selected versus final on one disjoint deterministic holdout suite",
+      "productMutation": "none"
+    },
+    "productGateThresholds": {
+      "medianFinalSuccessDelta": 0.02,
+      "medianTailSuccessDelta": 0.02,
+      "medianSuccessAucDelta": 0,
+      "medianDrawdownReduction": 0.02,
+      "worstLevelMedianFinalSuccessDelta": -0.02,
+      "worstRunFinalSuccessDelta": -0.1
+    },
+    "checkpointGateThresholds": {
+      "medianHoldoutSuccessDelta": 0.02,
+      "medianHoldoutMeanRewardDelta": 0,
+      "holdoutWinRate": 0.6666666666666666,
+      "worstLevelMedianHoldoutSuccessDelta": 0,
+      "worstRunHoldoutSuccessDelta": -0.05
+    },
+    "gateProtocolSufficiency": {
+      "sufficient": true,
+      "checks": {
+        "fullMode": true,
+        "cleanCommittedSource": true,
+        "harnessOnlyProductDelta": true,
+        "exactMainBaselineRevision": true,
+        "bothCurrentLevels": true,
+        "requiredSeeds": true,
+        "lateTrainingBudget": true,
+        "fixedBoundarySpacing": true,
+        "selectionEpisodes": true,
+        "disjointHoldoutEpisodes": true,
+        "preregisteredCandidateLearningRateFloor": true,
+        "preregisteredCandidateSigmaFloor": true
+      }
+    }
+  },
+  "variants": [
+    {
+      "id": "current-defaults",
+      "description": "Exact normalized current product defaults.",
+      "changedFields": {},
+      "resolvedConfig": {
+        "algorithmId": "ppo",
+        "learningRate": 0.0003,
+        "exploration": 0.7,
+        "explorationDecaySteps": 60000,
+        "goalReward": 18,
+        "collisionPenalty": 12,
+        "sparseReward": false,
+        "lidarRays": 60,
+        "lidarFrameStack": 1,
+        "rolloutEnvironments": 4,
+        "computeBackend": "auto",
+        "optimizerId": "adam",
+        "maxGradientNorm": 0.7,
+        "learningRateSchedule": "constant",
+        "normalizeRewardMagnitude": false,
+        "discountFactor": 0.99,
+        "ppoGaeLambda": 0.95,
+        "ppoClipRange": 0.2,
+        "ppoTargetKl": 0.01,
+        "ppoEntropyCoefficient": 0.002,
+        "ppoValueCoefficient": 2.3333333333333335,
+        "ppoRolloutSteps": 512,
+        "ppoEpochs": 2,
+        "ppoMinibatchSize": 64,
+        "dqnReplayCapacity": 12000,
+        "dqnWarmupTransitions": 1000,
+        "dqnBatchSize": 64,
+        "dqnLearnEverySteps": 8,
+        "dqnTargetSyncUpdates": 500,
+        "networkPreset": "balanced",
+        "networkDepth": 2,
+        "networkWidth": 32
+      }
+    }
+  ],
+  "status": "complete",
+  "completedAt": "2026-08-31T14:14:31.927Z",
+  "completedRuns": 6,
+  "summaryPath": "summary.json"
+}

@@ -1,0 +1,67 @@
+name: Dependabot merge
+
+# Squash-merges a Dependabot PR once every check on its head commit has
+# passed and every dependency in it is a patch or minor update. A major
+# update gets the major-update label and waits for review.
+# workflow_run runs the default branch's copy of this file, never the PR's
+# code. Keep the job on a GitHub-hosted runner: its token can push to main.
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: github.event.workflow_run.actor.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: dependabot-merge-${{ github.event.workflow_run.head_sha }}
+      cancel-in-progress: false
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge if all checks passed and no update is major
+        run: |
+          pr=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" \
+            --jq '[.[] | select(.state == "open" and .user.login == "dependabot[bot]" and .head.sha == env.HEAD_SHA)][0].number // empty')
+          if [ -z "$pr" ]; then echo "No open Dependabot PR at $HEAD_SHA"; exit 0; fi
+
+          # A commit pushed onto the branch by anyone else voids the merge.
+          author=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.author.login // ""')
+          if [ "$author" != "dependabot[bot]" ]; then echo "Head commit by '$author', not Dependabot"; exit 0; fi
+
+          # Dependabot writes one "update-type: version-update:semver-<x>" line
+          # per dependency into its commit message; none means a non-semver
+          # update, which stays for review.
+          types=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.commit.message' \
+            | grep -o 'update-type: version-update:semver-[a-z]*' || true)
+          if [ -z "$types" ]; then echo "No update-type in PR #$pr, left for review"; exit 0; fi
+          if grep -q 'semver-major' <<<"$types"; then
+            gh api -X POST "repos/$GH_REPO/issues/$pr/labels" -f 'labels[]=major-update' > /dev/null
+            echo "PR #$pr contains a major update: labelled, not merged"; exit 0
+          fi
+
+          # Every check on the head must be finished and green. A check still
+          # running triggers this workflow again when it completes.
+          not_green=$(gh api --paginate "repos/$GH_REPO/commits/$HEAD_SHA/check-runs" \
+            --jq '.check_runs[] | select(.status != "completed" or (.conclusion | IN("success", "neutral", "skipped") | not)) | .name')
+          if [ -n "$not_green" ]; then printf 'Checks not green:\n%s\n' "$not_green"; exit 0; fi
+          status=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/status" \
+            --jq 'if .total_count == 0 then "success" else .state end')
+          if [ "$status" != "success" ]; then echo "Commit status: $status"; exit 0; fi
+
+          gh pr merge "$pr" --repo "$GH_REPO" --squash --match-head-commit "$HEAD_SHA"
+
+          # A push made with this token starts no workflow, so the merge would not be published.
+          if [ "$GH_REPO" = "tnfru/trainarobot" ]; then gh workflow run pages.yml --repo "$GH_REPO" --ref main; fi

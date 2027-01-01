@@ -1,0 +1,646 @@
+diff --git a/benchmarks/wasm/vite.config.ts b/benchmarks/wasm/vite.config.ts
+index 46533cb..6abd2ce 100644
+--- a/benchmarks/wasm/vite.config.ts
++++ b/benchmarks/wasm/vite.config.ts
+@@ -1,0 +2 @@ import { fileURLToPath } from "node:url";
++import { resolve } from "node:path";
+@@ -7,0 +9,6 @@ export default defineConfig({
++  resolve: {
++    alias: [{
++      find: "./rollout.worker?worker",
++      replacement: resolve(benchmarkRoot, "failing-rollout-worker.ts"),
++    }],
++  },
+@@ -11,0 +19,7 @@ export default defineConfig({
++    rollupOptions: {
++      input: {
++        benchmark: resolve(benchmarkRoot, "index.html"),
++        browserParity: resolve(benchmarkRoot, "browser-parity.html"),
++        trainerFallback: resolve(benchmarkRoot, "trainer-fallback.html"),
++      },
++    },
+diff --git a/benchmarks/wasm/browser-parity.html b/benchmarks/wasm/browser-parity.html
+new file mode 100644
+index 0000000..1a93d3f
+--- /dev/null
++++ b/benchmarks/wasm/browser-parity.html
+@@ -0,0 +1,5 @@
++<!doctype html>
++<html lang="en">
++  <head><meta charset="UTF-8"><title>LiDAR browser parity probe</title></head>
++  <body><main>LiDAR browser parity probe</main><script type="module" src="/browser-parity.ts"></script></body>
++</html>
+diff --git a/benchmarks/wasm/browser-parity.ts b/benchmarks/wasm/browser-parity.ts
+new file mode 100644
+index 0000000..8126191
+--- /dev/null
++++ b/benchmarks/wasm/browser-parity.ts
+@@ -0,0 +1,297 @@
++import { DEFAULT_TRAINING_CONFIG, normalizeTrainingConfig } from "../../lib/config.ts";
++import { RobotEnvironment } from "../../lib/environment.ts";
++import {
++  LIDAR_SCAN_INPUT_LANES,
++  lidarScanInput,
++  loadLidarScanner,
++  packLidarObstacles,
++  type LidarScanner,
++} from "../../lib/lidar-scanner.ts";
++import { defaultRobotSensorRigId } from "../../lib/robots.ts";
++import { seededRandom } from "../../lib/seeded-random.ts";
++import type { ReplayFrame } from "../../lib/types.ts";
++import wasmLidarUrl from "../../lib/wasm/lidar-kernel.wasm?url&no-inline";
++import { WASM_BENCHMARK_MATRIX, wasmBenchmarkSeed } from "./cases.ts";
++
++const ABSOLUTE_TOLERANCE = 2e-6;
++const RELATIVE_TOLERANCE = 5e-6;
++const STEPS_PER_CASE = 64;
++
++type ParityResult = {
++  status: "passed";
++  cases: number;
++  stepsPerCase: number;
++  terminalTransitions: number;
++  comparedValues: number;
++  maximumAbsoluteError: number;
++  maximumRelativeError: number;
++  absoluteTolerance: number;
++  relativeTolerance: number;
++  deterministicRepeatedWasmTrace: boolean;
++  wasmBytes: number;
++  wasmMemoryBytes: number;
++  fallbackReasons: string[];
++  defaultJsFetchCalls: number;
++  defaultJsCompileCalls: number;
++};
++
++declare global {
++  interface Window {
++    __browserParityProbe: { run(): Promise<ParityResult> };
++  }
++}
++
++function assert(condition: unknown, message: string): asserts condition {
++  if (!condition) throw new Error(message);
++}
++
++function exact(actual: unknown, expected: unknown, label: string) {
++  const actualJson = JSON.stringify(actual);
++  const expectedJson = JSON.stringify(expected);
++  if (actualJson !== expectedJson) throw new Error(`${label}: ${actualJson} !== ${expectedJson}`);
++}
++
++function frameWithoutLidar(frame: ReplayFrame) {
++  return {
++    x: frame.x,
++    y: frame.y,
++    heading: frame.heading,
++    goalX: frame.goalX,
++    goalY: frame.goalY,
++    obstacles: frame.obstacles,
++  };
++}
++
++function resultWithoutObservation<T extends { observation: number[] }>(result: T) {
++  const copy: Record<string, unknown> = { ...result };
++  delete copy.observation;
++  return copy;
++}
++
++function webAssemblyFacade(overrides: Record<string, unknown>) {
++  return {
++    compile: (bytes: BufferSource) => WebAssembly.compile(bytes),
++    instantiate: (module: WebAssembly.Module, imports?: WebAssembly.Imports) => WebAssembly.instantiate(module, imports),
++    Memory: WebAssembly.Memory,
++    ...overrides,
++  } as unknown as typeof WebAssembly;
++}
++
++async function loaderFallbackProbe() {
++  let defaultJsFetchCalls = 0;
++  let defaultJsCompileCalls = 0;
++  const defaultScanner = await loadLidarScanner({
++    fetch: (async () => {
++      defaultJsFetchCalls += 1;
++      throw new Error("must not fetch");
++    }) as typeof fetch,
++    webAssembly: webAssemblyFacade({
++      compile: async () => {
++        defaultJsCompileCalls += 1;
++        throw new Error("must not compile");
++      },
++    }),
++  });
++  assert(defaultScanner.status.active === "js", "default scanner must stay on JavaScript");
++  assert(defaultJsFetchCalls === 0, "default JavaScript scanner fetched WASM");
++  assert(defaultJsCompileCalls === 0, "default JavaScript scanner compiled WASM");
++
++  const fallbackReasons: string[] = [];
++  const expectFallback = (scanner: LidarScanner, prefix: string) => {
++    assert(scanner.status.active === "js", `${prefix} did not fall back to JavaScript`);
++    const reason = scanner.status.fallbackReason;
++    if (!reason?.startsWith(prefix)) throw new Error(`${prefix}: ${reason}`);
++    fallbackReasons.push(reason);
++  };
++  const options = {
++    backend: "wasm" as const,
++    wasmUrl: wasmLidarUrl,
++  };
++  expectFallback(await loadLidarScanner({ ...options, webAssembly: null }), "webassembly-unavailable");
++  expectFallback(await loadLidarScanner({ ...options, fetch: null }), "fetch-unavailable");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    fetch: (async () => { throw new Error("offline"); }) as typeof fetch,
++  }), "fetch-failed:");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    fetch: async () => new Response("missing", { status: 404 }),
++  }), "fetch-http-404");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    fetch: (async () => ({
++      ok: true,
++      status: 200,
++      arrayBuffer: async () => { throw new Error("body failed"); },
++    })) as unknown as typeof fetch,
++  }), "array-buffer-failed:");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    fetch: async () => new Response(new Uint8Array([0, 1, 2, 3])),
++  }), "compile-failed:");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    webAssembly: webAssemblyFacade({ compile: async () => { throw new Error("compiler failed"); } }),
++  }), "compile-failed:");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    webAssembly: webAssemblyFacade({
++      Memory: class { constructor() { throw new Error("memory unavailable"); } },
++    }),
++  }), "memory-failed:");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    webAssembly: webAssemblyFacade({ instantiate: async () => { throw new Error("link failed"); } }),
++  }), "instantiate-failed:");
++  expectFallback(await loadLidarScanner({
++    ...options,
++    webAssembly: webAssemblyFacade({
++      instantiate: async () => ({
++        exports: {
++          abiVersion: () => 2,
++          inputLanes: () => LIDAR_SCAN_INPUT_LANES,
++          obstacleLanes: () => 4,
++          dataStart: () => 65536,
++          scanLidar: () => 0,
++        },
++      }),
++    }),
++  }), "abi-failed:");
++
++  const scanInput = lidarScanInput(2, 3, 0, 4, 10, 10, Math.PI * 2, 10, 8);
++  const scanObstacles = packLidarObstacles([]);
++  let trappedKernelCalls = 0;
++  const trapped = await loadLidarScanner({
++    ...options,
++    webAssembly: webAssemblyFacade({
++      instantiate: async () => ({
++        exports: {
++          abiVersion: () => 1,
++          inputLanes: () => LIDAR_SCAN_INPUT_LANES,
++          obstacleLanes: () => 4,
++          dataStart: () => 65536,
++          scanLidar: () => {
++            trappedKernelCalls += 1;
++            throw new Error("kernel trapped");
++          },
++        },
++      }),
++    }),
++  });
++  trapped.scanInto(scanInput, scanObstacles, 0, new Float32Array(4));
++  assert(trappedKernelCalls === 1, "runtime trap was not exercised");
++  expectFallback(trapped, "runtime-failed:");
++  trapped.scanInto(scanInput, scanObstacles, 0, new Float32Array(4));
++  assert(trappedKernelCalls === 1, "runtime failure did not permanently disable WASM");
++
++  const fixedMemory = new WebAssembly.Memory({ initial: 1, maximum: 1 });
++  const growthFailure = await loadLidarScanner({ ...options, memory: fixedMemory });
++  assert(growthFailure.status.active === "wasm", "fixed-memory scanner did not initialize");
++  growthFailure.scanInto(scanInput, scanObstacles, 0, new Float32Array(4));
++  expectFallback(growthFailure, "runtime-failed:");
++
++  return { fallbackReasons, defaultJsFetchCalls, defaultJsCompileCalls };
++}
++
++async function run(): Promise<ParityResult> {
++  const { fallbackReasons, defaultJsFetchCalls, defaultJsCompileCalls } = await loaderFallbackProbe();
++  const scanner = await loadLidarScanner({ backend: "wasm", wasmUrl: wasmLidarUrl });
++  assert(scanner.status.active === "wasm", scanner.status.fallbackReason ?? "WASM scanner did not load");
++
++  let maximumAbsoluteError = 0;
++  let maximumRelativeError = 0;
++  let comparedValues = 0;
++  const closeNumbers = (actual: readonly number[], expected: readonly number[], label: string) => {
++    assert(actual.length === expected.length, `${label} length`);
++    for (let index = 0; index < actual.length; index += 1) {
++      const absolute = Math.abs(actual[index] - expected[index]);
++      const relative = absolute / Math.max(Math.abs(expected[index]), Number.EPSILON);
++      maximumAbsoluteError = Math.max(maximumAbsoluteError, absolute);
++      maximumRelativeError = Math.max(maximumRelativeError, relative);
++      comparedValues += 1;
++      assert(
++        absolute <= ABSOLUTE_TOLERANCE || relative <= RELATIVE_TOLERANCE,
++        `${label}[${index}] JS=${expected[index]} WASM=${actual[index]} abs=${absolute} rel=${relative}`,
++      );
++    }
++  };
++  const compareFrames = (wasmFrame: ReplayFrame, jsFrame: ReplayFrame, label: string) => {
++    exact(frameWithoutLidar(wasmFrame), frameWithoutLidar(jsFrame), `${label} geometry`);
++    closeNumbers(wasmFrame.lidar, jsFrame.lidar, `${label} lidar`);
++  };
++
++  const cases = WASM_BENCHMARK_MATRIX.filter(({ workerCount }) => workerCount === 1);
++  let terminalTransitions = 0;
++  for (let caseIndex = 0; caseIndex < cases.length; caseIndex += 1) {
++    const caseValue = cases[caseIndex];
++    const seed = wasmBenchmarkSeed(caseValue, 0);
++    const training = normalizeTrainingConfig({
++      ...DEFAULT_TRAINING_CONFIG,
++      computeBackend: "cpu",
++      lidarRays: caseValue.lidarRays,
++      rolloutEnvironments: 1,
++    }, caseValue.robotId);
++    const options = {
++      arena: caseValue.arena,
++      training,
++      robotId: caseValue.robotId,
++      sensorRigId: defaultRobotSensorRigId(caseValue.robotId),
++      obstacleLayoutMode: "fixed" as const,
++      seed,
++    };
++    const lesson = caseValue.movement === "moving" ? 4 : 2;
++    const jsEnvironment = new RobotEnvironment(lesson, seededRandom(seed), options);
++    const wasmEnvironment = new RobotEnvironment(lesson, seededRandom(seed), { ...options, lidarScanner: scanner });
++    const repeatedWasmEnvironment = new RobotEnvironment(lesson, seededRandom(seed), { ...options, lidarScanner: scanner });
++
++    const jsInitial = jsEnvironment.reset();
++    const wasmInitial = wasmEnvironment.reset();
++    const repeatedInitial = repeatedWasmEnvironment.reset();
++    closeNumbers(wasmInitial, jsInitial, `${caseValue.id} initial observation`);
++    exact(repeatedInitial, wasmInitial, `${caseValue.id} initial determinism`);
++    compareFrames(wasmEnvironment.frame(), jsEnvironment.frame(), `${caseValue.id} initial frame`);
++    exact(repeatedWasmEnvironment.frame(), wasmEnvironment.frame(), `${caseValue.id} initial frame determinism`);
++
++    for (let step = 0; step < STEPS_PER_CASE; step += 1) {
++      const phase = caseIndex * 0.031 + step * 0.071;
++      const action = [Math.sin(phase) * 0.91, Math.cos(phase * 0.83) * 0.77];
++      const jsResult = jsEnvironment.step(action);
++      const wasmResult = wasmEnvironment.step(action);
++      const repeatedResult = repeatedWasmEnvironment.step(action);
++      exact(resultWithoutObservation(wasmResult), resultWithoutObservation(jsResult), `${caseValue.id} step ${step} semantics`);
++      closeNumbers(wasmResult.observation, jsResult.observation, `${caseValue.id} step ${step} observation`);
++      exact(repeatedResult, wasmResult, `${caseValue.id} step ${step} WASM determinism`);
++      compareFrames(wasmEnvironment.frame(), jsEnvironment.frame(), `${caseValue.id} step ${step} frame`);
++      exact(repeatedWasmEnvironment.frame(), wasmEnvironment.frame(), `${caseValue.id} step ${step} frame determinism`);
++      if (!jsResult.done) continue;
++      terminalTransitions += 1;
++      const jsReset = jsEnvironment.reset();
++      const wasmReset = wasmEnvironment.reset();
++      const repeatedReset = repeatedWasmEnvironment.reset();
++      closeNumbers(wasmReset, jsReset, `${caseValue.id} step ${step} reset observation`);
++      exact(repeatedReset, wasmReset, `${caseValue.id} step ${step} reset determinism`);
++      compareFrames(wasmEnvironment.frame(), jsEnvironment.frame(), `${caseValue.id} step ${step} reset frame`);
++    }
++  }
++
++  assert(scanner.status.active === "wasm", scanner.status.fallbackReason ?? "WASM scanner fell back");
++  return {
++    status: "passed",
++    cases: cases.length,
++    stepsPerCase: STEPS_PER_CASE,
++    terminalTransitions,
++    comparedValues,
++    maximumAbsoluteError,
++    maximumRelativeError,
++    absoluteTolerance: ABSOLUTE_TOLERANCE,
++    relativeTolerance: RELATIVE_TOLERANCE,
++    deterministicRepeatedWasmTrace: true,
++    wasmBytes: scanner.timings.wasmBytes,
++    wasmMemoryBytes: scanner.memoryBytes,
++    fallbackReasons,
++    defaultJsFetchCalls,
++    defaultJsCompileCalls,
++  };
++}
++
++window.__browserParityProbe = { run };
+diff --git a/benchmarks/wasm/failing-rollout-worker.ts b/benchmarks/wasm/failing-rollout-worker.ts
+new file mode 100644
+index 0000000..b7b9aae
+--- /dev/null
++++ b/benchmarks/wasm/failing-rollout-worker.ts
+@@ -0,0 +1,94 @@
++import { observationSize } from "../../lib/environment.ts";
++import type {
++  RolloutWorkerCommand,
++  RolloutWorkerEvent,
++  RolloutWorkerInit,
++} from "../../lib/rollout-protocol.ts";
++import type { ReplayFrame } from "../../lib/types.ts";
++
++function frame(command: RolloutWorkerInit): ReplayFrame {
++  return {
++    x: 0.5,
++    y: 0.5,
++    heading: 0,
++    goalX: command.arena.widthMeters - 0.5,
++    goalY: command.arena.heightMeters - 0.5,
++    lidar: new Array(command.trainingConfig.lidarRays).fill(1),
++    obstacles: [],
++  };
++}
++
++export default class FailingRolloutWorker {
++  onmessage: ((event: MessageEvent<RolloutWorkerEvent>) => void) | null = null;
++  onerror: ((event: ErrorEvent) => void) | null = null;
++  private command: RolloutWorkerInit | null = null;
++  private stepCount = 0;
++  private terminated = false;
++
++  constructor(options?: WorkerOptions) {
++    void options;
++  }
++
++  postMessage(command: RolloutWorkerCommand) {
++    if (this.terminated) return;
++    if (command.type === "init") {
++      this.command = command;
++      const observation = new Array(observationSize(
++        command.trainingConfig.lidarRays,
++        command.trainingConfig.lidarFrameStack,
++      )).fill(0.5);
++      queueMicrotask(() => this.emit({
++        type: "ready",
++        generation: command.generation,
++        environmentId: command.environmentId,
++        observation,
++        frame: frame(command),
++        officeLayoutSeed: null,
++      }));
++      return;
++    }
++    const initialized = this.command;
++    if (!initialized || command.generation !== initialized.generation) return;
++    this.stepCount += 1;
++    if (initialized.environmentId === 0 && this.stepCount === 3) {
++      queueMicrotask(() => this.emit({
++        type: "error",
++        generation: initialized.generation,
++        environmentId: initialized.environmentId,
++        reason: "intentional rollout worker failure after ready",
++      }));
++      return;
++    }
++    const observation = new Array(observationSize(
++      initialized.trainingConfig.lidarRays,
++      initialized.trainingConfig.lidarFrameStack,
++    )).fill(0.5);
++    queueMicrotask(() => this.emit({
++      type: "step-result",
++      generation: initialized.generation,
++      requestId: command.requestId,
++      environmentId: initialized.environmentId,
++      nextObservation: observation,
++      collectorObservation: observation,
++      reward: 0,
++      done: false,
++      terminated: false,
++      truncated: false,
++      success: false,
++      reason: null,
++      steps: this.stepCount,
++      frame: null,
++      resetFrame: null,
++      resetOfficeLayoutSeed: null,
++    }));
++  }
++
++  terminate() {
++    this.terminated = true;
++  }
++
++  private emit(data: RolloutWorkerEvent) {
++    if (this.terminated) return;
++    this.onmessage?.({ data } as MessageEvent<RolloutWorkerEvent>);
++  }
++}
+diff --git a/benchmarks/wasm/trainer-fallback.html b/benchmarks/wasm/trainer-fallback.html
+new file mode 100644
+index 0000000..97bfe83
+--- /dev/null
++++ b/benchmarks/wasm/trainer-fallback.html
+@@ -0,0 +1,5 @@
++<!doctype html>
++<html lang="en">
++  <head><meta charset="UTF-8"><title>Rollout worker fallback probe</title></head>
++  <body><main>Rollout worker fallback probe</main><script type="module" src="/trainer-fallback.ts"></script></body>
++</html>
+diff --git a/benchmarks/wasm/trainer-fallback.ts b/benchmarks/wasm/trainer-fallback.ts
+new file mode 100644
+index 0000000..c7c8f64
+--- /dev/null
++++ b/benchmarks/wasm/trainer-fallback.ts
+@@ -0,0 +1,99 @@
++import type { TrainerEvent, TrainerStats } from "../../lib/types.ts";
++import TrainerWorker from "../../workers/trainer.worker?worker";
++
++type FallbackResult = {
++  status: "passed";
++  readyWorkerCount: number;
++  fallbackWorkerCount: number;
++  samplesBeforeFailure: number;
++  updatesBeforeFailure: number;
++  firstUpdateSample: number;
++  firstUpdateCount: number;
++  fallbackReason: string;
++  runtimeErrors: string[];
++  remainedRunning: boolean;
++};
++
++declare global {
++  interface Window {
++    __trainerFallbackProbe: { run(): Promise<FallbackResult> };
++  }
++}
++
++function assert(condition: unknown, message: string): asserts condition {
++  if (!condition) throw new Error(message);
++}
++
++function requiredStats(value: TrainerStats | null, message: string): TrainerStats {
++  if (value === null) throw new Error(message);
++  return value;
++}
++
++async function run(): Promise<FallbackResult> {
++  const worker = new TrainerWorker({ name: "trainer-fallback-probe" });
++  const runtimeErrors: string[] = [];
++  let fallbackStats: TrainerStats | null = null;
++  let firstUpdateStats: TrainerStats | null = null;
++  let readyWorkerCount = -1;
++
++  try {
++    await new Promise<void>((resolve, reject) => {
++      const timeout = setTimeout(() => reject(new Error("trainer fallback probe timed out")), 30_000);
++      worker.onerror = (event) => {
++        clearTimeout(timeout);
++        reject(new Error(event.message || "trainer worker crashed"));
++      };
++      worker.onmessage = (event: MessageEvent<TrainerEvent>) => {
++        const message = event.data;
++        if (message.type === "runtime-error") runtimeErrors.push(message.reason);
++        if (message.type === "ready") {
++          readyWorkerCount = message.stats.rolloutWorkerCount;
++          worker.postMessage({
++            type: "resume",
++            requestId: 1,
++            expectedSessionId: message.stats.sessionId,
++            expectedConfigVersion: message.stats.configVersion,
++            config: { ...message.config, computeBackend: "cpu" },
++          });
++          return;
++        }
++        const stats = "stats" in message ? message.stats : null;
++        if (!stats) return;
++        if (stats.rolloutWorkerFallback && fallbackStats === null) fallbackStats = stats;
++        if (stats.updates > 0 && firstUpdateStats === null) {
++          firstUpdateStats = stats;
++          clearTimeout(timeout);
++          resolve();
++        }
++      };
++    });
++  } finally {
++    worker.terminate();
++  }
++
++  assert(readyWorkerCount === 4, `expected four ready rollout workers, received ${readyWorkerCount}`);
++  const fallback = requiredStats(fallbackStats, "trainer never reported inline rollout fallback");
++  const firstUpdate = requiredStats(firstUpdateStats, "trainer never reached the first PPO update");
++  assert(runtimeErrors.length === 0, `unexpected runtime errors: ${runtimeErrors.join("; ")}`);
++  assert(fallback.rolloutWorkerCount === 0, "worker-backed collectors remained after failure");
++  assert(fallback.samples === 8, `expected eight committed pre-failure samples, received ${fallback.samples}`);
++  assert(fallback.updates === 0, "PPO updated before worker failure recovery");
++  assert(firstUpdate.samples === 520, `expected first update at sample 520, received ${firstUpdate.samples}`);
++  assert(firstUpdate.updates === 1, `expected one PPO update, received ${firstUpdate.updates}`);
++  assert(firstUpdate.running, "training did not remain running after fallback");
++
++  return {
++    status: "passed",
++    readyWorkerCount,
++    fallbackWorkerCount: fallback.rolloutWorkerCount,
++    samplesBeforeFailure: fallback.samples,
++    updatesBeforeFailure: fallback.updates,
++    firstUpdateSample: firstUpdate.samples,
++    firstUpdateCount: firstUpdate.updates,
++    fallbackReason: fallback.rolloutWorkerFallback ?? "",
++    runtimeErrors,
++    remainedRunning: firstUpdate.running,
++  };
++}
++
++window.__trainerFallbackProbe = { run };
+diff --git a/scripts/run-wasm-browser-correctness-probes.mjs b/scripts/run-wasm-browser-correctness-probes.mjs
+new file mode 100644
+index 0000000..ecd2fe0
+--- /dev/null
++++ b/scripts/run-wasm-browser-correctness-probes.mjs
+@@ -0,0 +1,89 @@
++import { access, mkdtemp, rm, writeFile } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++import { chromium, firefox } from "playwright";
++import { build, preview } from "vite";
++
++const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
++const benchmarkRoot = path.join(repositoryRoot, "benchmarks/wasm");
++const viteConfig = path.join(benchmarkRoot, "vite.config.ts");
++const outputIndex = process.argv.indexOf("--output");
++const outputPath = outputIndex >= 0
++  ? path.resolve(process.cwd(), process.argv[outputIndex + 1])
++  : path.join(process.cwd(), "browser-correctness-probes.json");
++const browsers = ["chromium", "firefox"];
++const host = "127.0.0.2";
++const port = 3000;
++const temporaryRoot = await mkdtemp(path.join(tmpdir(), "train-a-robot-correctness-probes-"));
++const buildDirectory = path.join(temporaryRoot, "dist");
++let server;
++
++try {
++  await build({
++    configFile: viteConfig,
++    root: benchmarkRoot,
++    logLevel: "warn",
++    build: { outDir: buildDirectory, emptyOutDir: true },
++  });
++  server = await preview({
++    configFile: viteConfig,
++    root: benchmarkRoot,
++    logLevel: "warn",
++    build: { outDir: buildDirectory },
++    preview: { host, port, strictPort: true },
++  });
++
++  const results = [];
++  for (const browserName of browsers) {
++    const browserType = { chromium, firefox }[browserName];
++    const executablePath = browserType.executablePath();
++    await access(executablePath);
++    const browser = await browserType.launch({ headless: true });
++    try {
++      const context = await browser.newContext({
++        viewport: { width: 1280, height: 720 },
++        locale: "en-US",
++        timezoneId: "UTC",
++        reducedMotion: "reduce",
++      });
++      const page = await context.newPage();
++      await page.goto(`http://${host}:${port}/browser-parity.html`, { waitUntil: "load" });
++      await page.waitForFunction(() => typeof window.__browserParityProbe?.run === "function");
++      const parity = await page.evaluate(() => window.__browserParityProbe.run());
++      await page.goto(`http://${host}:${port}/trainer-fallback.html`, { waitUntil: "load" });
++      await page.waitForFunction(() => typeof window.__trainerFallbackProbe?.run === "function");
++      const rolloutWorkerFailure = await page.evaluate(() => window.__trainerFallbackProbe.run());
++      results.push({
++        browser: browserName,
++        version: browser.version(),
++        userAgent: await page.evaluate(() => navigator.userAgent),
++        parity,
++        rolloutWorkerFailure,
++      });
++      await context.close();
++    } finally {
++      await browser.close();
++    }
++  }
++
++  const artifact = {
++    schemaVersion: 1,
++    kind: "wasm-browser-correctness-probes",
++    status: "passed",
++    candidateRevision: "0bbd589f0737f5f26c38f1fb432c31ba2669a4c8",
++    conditions: {
++      serialBrowsers: true,
++      freshContexts: true,
++      locale: "en-US",
++      timezone: "UTC",
++      viewport: { width: 1280, height: 720 },
++    },
++    results,
++  };
++  await writeFile(outputPath, `${JSON.stringify(artifact, null, 2)}\n`, { flag: "wx" });
++  process.stdout.write(`${JSON.stringify({ outputPath, status: artifact.status })}\n`);
++} finally {
++  await server?.close().catch(() => {});
++  await rm(temporaryRoot, { recursive: true, force: true });
++}

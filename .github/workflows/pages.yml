@@ -1,0 +1,72 @@
+name: Publish to GitHub Pages
+
+# Builds the site and publishes it on trainarobot.run. Runs only in the public repository
+# tnfru/trainarobot; everywhere else both jobs are skipped. Repository settings:
+# docs/deployment.md
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'tnfru/trainarobot' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # Every path in the build starts at "/": under tnfru.github.io/trainarobot/ the site
+      # would load nothing. The address is a repository setting, no file can set it.
+      - name: Check the site's address
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+        run: |
+          if [ "$PAGES_HOST" != "trainarobot.run" ]; then
+            echo "::error::GitHub Pages serves '$PAGES_HOST'. Set trainarobot.run as custom domain in Settings > Pages."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    if: github.repository == 'tnfru/trainarobot' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
